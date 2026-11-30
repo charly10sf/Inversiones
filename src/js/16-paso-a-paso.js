@@ -438,7 +438,16 @@ function dividendosMeses(M) {
   for (const f of M.filas) {
     const p = f.p || {};
     if (!(f.uds > 0)) continue;
-    const pagos = Array.isArray(p.dividendos_pagos) ? p.dividendos_pagos.filter(([d, v]) => d > hace1a && v > 0) : null;
+    const todos = Array.isArray(p.dividendos_pagos) ? p.dividendos_pagos.filter(([, v]) => v > 0) : null;
+    const pagos = todos ? todos.filter(([d]) => d > hace1a) : null;
+    /* 30 nov (0.9j): el pago del año pasado que corresponde al ex-dividendo ya anunciado puede tener algo más de un año
+       (IAG: 27 nov 2025, y el de este año, el 3 dic): fuera de los últimos 365 días, el corte anunciado desaparecía de la
+       lista unos días cada año, y el día del corte no salía «Hoy corta dividendo». Si ningún pago del último año cae
+       cerca del anunciado, vale el último de antes que caiga cerca (a 75 días o menos, como abajo) */
+    if (pagos && p.ex_dividendo && p.ex_dividendo >= hoy && !pagos.some(([d]) => Math.abs(diasEntre(sumarMeses(d, 12), p.ex_dividendo)) <= 75)) {
+      const viejo = todos.filter(([d]) => d <= hace1a && Math.abs(diasEntre(sumarMeses(d, 12), p.ex_dividendo)) <= 75).sort((a, b) => (a[0] < b[0] ? -1 : 1)).pop();
+      if (viejo) pagos.push(viejo);
+    }
     if (!pagos || !pagos.length) { if (p.dividendo_pct > 0) sinCal.push({ n: f.inst.corto || f.inst.nombre, anual: (f.valor * p.dividendo_pct) / 100 }); continue; }
     const aEur = p.precio > 0 && p.precio_local > 0 ? p.precio / p.precio_local : 1;
     const fis = fiscalidadSede(f.inst.pais, f.inst.tipo);

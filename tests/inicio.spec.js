@@ -43,7 +43,8 @@ test('en el ordenador, el mapa va más bajo y con el informe al lado', async ({ 
   // del horario de bolsa). Aquí no se mira el reloj: se quita lo de hoy y se pone a mano.
   const con = await page.evaluate(() => {
     const P = (informeVisible() || {}).posiciones || {};
-    for (const p of Object.values(S.precios.instrumentos)) if (p.fecha >= hoyIso()) p.fecha = sumarDias(hoyIso(), -1);
+    // (30 nov) también la estimación de hoy de los fondos (0.9i): los días de bolsa los datos la traen con fecha de hoy
+    for (const p of Object.values(S.precios.instrumentos)) { if (p.fecha >= hoyIso()) p.fecha = sumarDias(hoyIso(), -1); if (p.estimado) p.estimado = null; }
     S.live = {}; pintar();
     return S.M.filas.filter((f) => P[f.inst.id] && P[f.inst.id].novedades && f.precio > 0).map((f) => [f.inst.id, f.precio]).slice(0, 2);
   });

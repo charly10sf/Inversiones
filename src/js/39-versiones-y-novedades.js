@@ -10,6 +10,10 @@
    15 nov publicar como 0.9 lo que llevaba la rama v0.9-rediseno, tras la revisión aparte (claude/sesion-revision-09.md).
    El Paso a paso es del modo fundador: aquí lo ve solo el dueño */
 const NOVEDADES = [
+  { v: '0.9j', f: '2026-11-30', h: '21:30', t: 'Dividendos y Día a día, sin cortes', arreglos: [
+    'El próximo dividendo ya anunciado de una acción ya no desaparece de los cobros que vienen cuando el pago del año pasado tiene algo más de un año (le pasaba estos días a IAG con su corte de diciembre). El día del corte, la IA vuelve a saber que la bajada es el dividendo.',
+    'En el Día a día del móvil, los días de más de mil euros se cortaban en su casilla: ahora van en miles, como «−2,2k».',
+  ] },
   { v: '0.9i', f: '2026-11-23', h: '19:45', t: 'Tus fondos, al día', arreglos: [
     'Los fondos indexados ya no se quedan en el valor de hace dos días: hasta que llega su valor liquidativo (uno o dos días después), su valor y lo de hoy se estiman con lo que se mueve su índice. Van con «≈» delante.',
     'El fondo de Europa de Amundi salía cada mañana con el cambio del día anterior como si fuera de hoy (el lunes 23, −2,17 % con Europa subiendo un 2 %). Ya va en su día.',

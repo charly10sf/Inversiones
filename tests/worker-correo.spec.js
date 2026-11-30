@@ -4,6 +4,7 @@
 import { test, expect } from '@playwright/test';
 import { generateKeyPairSync, createSign, createVerify } from 'node:crypto';
 import worker, { Cuotas } from '../worker/src/index.js';
+import { fb, jwk, KID } from './clave-firebase.js';
 import { grupoIp } from '../worker/src/correo.js';
 import { render } from '../worker/src/correo-plantillas.js';
 
@@ -11,14 +12,12 @@ test.beforeEach(({}, info) => test.skip(info.project.name !== 'movil', 'una vez 
 
 const b64u = (b) => Buffer.from(b).toString('base64url');
 const PROYECTO = 'growfolio-a79a9';
-const fb = generateKeyPairSync('rsa', { modulusLength: 2048 });
-const jwk = { ...fb.publicKey.export({ format: 'jwk' }), kid: 'k-correo', alg: 'RS256', use: 'sig' };
 const sa = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const SA = JSON.stringify({ type: 'service_account', client_email: 'correos@growfolio-a79a9.iam.gserviceaccount.com', private_key_id: 'sa-1', private_key: sa.privateKey.export({ type: 'pkcs8', format: 'pem' }) });
 
 function token(uid, email, verificado) {
   const ahora = Math.floor(Date.now() / 1000);
-  const cab = b64u(JSON.stringify({ alg: 'RS256', kid: 'k-correo', typ: 'JWT' }));
+  const cab = b64u(JSON.stringify({ alg: 'RS256', kid: KID, typ: 'JWT' }));
   const cue = b64u(JSON.stringify({ aud: PROYECTO, iss: `https://securetoken.google.com/${PROYECTO}`, sub: uid, iat: ahora - 10, exp: ahora + 3600, email, email_verified: verificado }));
   return `${cab}.${cue}.${b64u(createSign('RSA-SHA256').update(`${cab}.${cue}`).sign(fb.privateKey))}`;
 }
@@ -407,7 +406,7 @@ test('acceso: un token falso con el correo del dueño no vale, y tiene su propio
   await con(async (v) => {
     const env = nuevoEnv({ BANCO_EMAILS: 'carlos@prueba.com' });
     const otra = generateKeyPairSync('rsa', { modulusLength: 2048 }), ahora = Math.floor(Date.now() / 1000);
-    const cab = b64u(JSON.stringify({ alg: 'RS256', kid: 'k-correo', typ: 'JWT' }));
+    const cab = b64u(JSON.stringify({ alg: 'RS256', kid: KID, typ: 'JWT' }));
     const cue = b64u(JSON.stringify({ aud: PROYECTO, iss: `https://securetoken.google.com/${PROYECTO}`, sub: 'c1', iat: ahora - 10, exp: ahora + 3600, email: 'carlos@prueba.com', email_verified: true }));
     const falso = `${cab}.${cue}.${b64u(createSign('RSA-SHA256').update(`${cab}.${cue}`).sign(otra.privateKey))}`;
     expect((await pedir(env, { tipo: 'acceso', correo: 'amigo@prueba.com' }, { cab: { Authorization: 'Bearer ' + falso } })).j).toEqual({ ok: false, motivo: 'sesion' });

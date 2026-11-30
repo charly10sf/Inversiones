@@ -3,6 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { generateKeyPairSync, createSign } from 'node:crypto';
 import worker from '../worker/src/index.js';
+import { fb, jwk, KID } from './clave-firebase.js';
 
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'movil', 'una vez basta'));
 
@@ -12,10 +13,8 @@ const PROYECTO = 'growfolio-a79a9';
 function preparar() {
   // la clave de la aplicación de Enable Banking y la de Firebase que firma el token de tu cuenta
   const eb = generateKeyPairSync('rsa', { modulusLength: 2048 });
-  const fb = generateKeyPairSync('rsa', { modulusLength: 2048 });
-  const jwk = { ...fb.publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256', use: 'sig' };
   const ahora = Math.floor(Date.now() / 1000);
-  const cab = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1', typ: 'JWT' }));
+  const cab = b64u(JSON.stringify({ alg: 'RS256', kid: KID, typ: 'JWT' }));
   const cue = b64u(JSON.stringify({ aud: PROYECTO, iss: `https://securetoken.google.com/${PROYECTO}`, sub: 'uid-1', iat: ahora - 10, exp: ahora + 3600, email: 'yo@prueba.com', email_verified: true }));
   const firma = createSign('RSA-SHA256').update(`${cab}.${cue}`).sign(fb.privateKey);
   const env = { EB_CLAVE: eb.privateKey.export({ type: 'pkcs8', format: 'pem' }), EB_APP: 'app-1', BANCO_EMAILS: 'yo@prueba.com', EB_API: 'https://eb.prueba', FB_JWKS: 'https://jwks.prueba' };

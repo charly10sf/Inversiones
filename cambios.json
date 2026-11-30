@@ -1,6 +1,23 @@
 {
  "versiones": [
   {
+   "v": "0.9j",
+   "f": "2026-11-30",
+   "h": "21:30",
+   "t": "Dividendos y Día a día, sin cortes",
+   "commits": [
+    {
+     "cuando": "2026-11-30 21:30",
+     "asunto": "«Pruebas» en verde otra vez: dos fallos de la app y cinco pruebas que dependían del día, de los datos o del orden",
+     "detalle": [
+      "dividendosMeses: el pago del año pasado que corresponde al ex-dividendo anunciado cuenta aunque tenga algo más de 365 días.",
+      "Día a día en el móvil: desde 1.000 €, en miles (pavCifraDia).",
+      "Pruebas: sin la estimación de hoy de los fondos donde se simula la bolsa cerrada, el caso del dividendo del banco con su pago fijo, días grandes en el calendario, una clave de Firebase común para las pruebas del Worker y las capas fuera en el bucle del ratón de hoy-dentro-09."
+     ]
+    }
+   ]
+  },
+  {
    "v": "0.9i",
    "f": "2026-11-23",
    "h": "19:45",

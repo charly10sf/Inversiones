@@ -3,18 +3,17 @@
 import { test, expect } from '@playwright/test';
 import { generateKeyPairSync, createSign } from 'node:crypto';
 import worker, { Cuotas } from '../worker/src/index.js';
+import { fb, jwk, KID } from './clave-firebase.js';
 
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'movil', 'una vez basta'));
 
 const b64u = (b) => Buffer.from(b).toString('base64url');
 const PROYECTO = 'growfolio-a79a9';
-const fb = generateKeyPairSync('rsa', { modulusLength: 2048 });
-const jwk = { ...fb.publicKey.export({ format: 'jwk' }), kid: 'k-claude', alg: 'RS256', use: 'sig' };
 
 // el token de Firebase de alguien (cada prueba usa un uid distinto: el aviso de ráfagas se cuenta por persona)
 function token(uid, email = 'amigo@prueba.com', verificado = true) {
   const ahora = Math.floor(Date.now() / 1000);
-  const cab = b64u(JSON.stringify({ alg: 'RS256', kid: 'k-claude', typ: 'JWT' }));
+  const cab = b64u(JSON.stringify({ alg: 'RS256', kid: KID, typ: 'JWT' }));
   const cue = b64u(JSON.stringify({ aud: PROYECTO, iss: `https://securetoken.google.com/${PROYECTO}`, sub: uid, iat: ahora - 10, exp: ahora + 3600, email, email_verified: verificado }));
   return `${cab}.${cue}.${b64u(createSign('RSA-SHA256').update(`${cab}.${cue}`).sign(fb.privateKey))}`;
 }
@@ -839,7 +838,7 @@ test('0.8.2d: una tarea rechazada por no ser lo que dice no deja nada apartado d
 // quien no esté en la lista (CLAUDE_FUNDADOR_EMAILS o, sin ella, BANCO_EMAILS), y nada llega a Claude
 function tokenCon(campos, clave = fb.privateKey) {
   const ahora = Math.floor(Date.now() / 1000);
-  const cab = b64u(JSON.stringify({ alg: 'RS256', kid: 'k-claude', typ: 'JWT' }));
+  const cab = b64u(JSON.stringify({ alg: 'RS256', kid: KID, typ: 'JWT' }));
   const cue = b64u(JSON.stringify({ aud: PROYECTO, iss: `https://securetoken.google.com/${PROYECTO}`, sub: 'uid-salto', iat: ahora - 10, exp: ahora + 3600, email: 'carlos@gmail.com', email_verified: true, ...campos }));
   return `${cab}.${cue}.${b64u(createSign('RSA-SHA256').update(`${cab}.${cue}`).sign(clave))}`;
 }

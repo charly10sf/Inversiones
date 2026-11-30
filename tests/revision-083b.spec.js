@@ -77,11 +77,22 @@ conTema('marmol')('Mármol: el sello y el buscador en el ordenador; Hoy, Mercado
   const [a, b] = await page.evaluate(() => ['.merc-busca', '.mapa-w'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; }));
   expect(b).toEqual(a);
   // Día a día: la cifra y el % de cada casilla caben (sin la flecha ni el € en el móvil)
-  await page.evaluate(() => ponerModo('avanzado'));
+  // (30 nov) con días grandes siempre, sean cuales sean los datos: −2.170 € (el 20 nov de los datos de verdad no cabía:
+  // «−2.200»), +1.234, −12.345 y +23.456
+  await page.evaluate(() => {
+    window.__cpd = cambiosPorDia;
+    cambiosPorDia = (M, n) => { const ds = window.__cpd(M, n), mes = ds.length ? ds[ds.length - 1].d.slice(0, 7) : ''; ds.filter((x) => x.d.startsWith(mes)).slice(-4).forEach((x, i) => { x.e = [-2170, 1234, -12345, 23456][i]; }); return ds; };
+    ponerModo('avanzado');
+  });
   await ir(page, 'av-pnl');
+  await expect(page.locator('.pnl-d b.con-k').first()).toBeAttached();
   // (lo de dentro de cada casilla no puede ser más ancho que la casilla menos su relleno)
   const cortadas = await page.evaluate(() => [...document.querySelectorAll('.pnl-d:not(.vacio)')].filter((d) => { const cs = getComputedStyle(d); const libre = d.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); return [...d.children].some((k) => k.scrollWidth > libre + 0.5); }).length);
   expect(cortadas).toBe(0);
+  // en el móvil, en miles; la cifra entera, en la etiqueta
+  const enMiles = await page.evaluate(() => [...document.querySelectorAll('.pnl-d b.con-k')].map((b) => [b.innerText.trim(), b.closest('.pnl-d').getAttribute('aria-label').replace(/\s/g, ' ')]));
+  for (const [t, l] of [['−2,2k', '−2.170 €'], ['+1,2k', '1.234 €'], ['−12k', '−12.345 €'], ['+23k', '23.456 €']]) expect(enMiles.some(([x, y]) => x === t && y.includes(l)), `${t} (${l}) en ${JSON.stringify(enMiles)}`).toBe(true);
+  await page.evaluate(() => { cambiosPorDia = window.__cpd; });
   // X-Ray: la tabla que se desliza se difumina por el lado que sigue
   await ir(page, 'av-reparto');
   await expect(page.locator('.pav-tabla[data-desb~="d"]').first()).toBeAttached();

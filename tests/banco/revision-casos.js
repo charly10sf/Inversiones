@@ -35,9 +35,18 @@ export function casoRevision(caso) {
     // 19 nov (mejorar-ia-2): el corte del dividendo de IAG es hoy (antes era «ayer» y las fechas chocaban: otro pago de IAG
     // por llegar en la lista y la bajada de hoy, que ya no era la del corte). El día del ex-dividendo, la acción abre más o
     // menos lo que paga por debajo; el importe, el de hace un año (como lo calcula la foto); el cobro, en unos días
+    // 30 nov (0.9j): el pago de hace un año, fijo: 360 días antes de hoy y del 0,9 % del precio. Antes salía de los datos del
+    // día (IAG pagó 0,048 € el 27 nov de 2025) y el caso solo funcionaba en noviembre y con IAG cerca de 5,30 €. Fuera del
+    // último año y medio, los pagos de verdad no se tocan; los de dentro se quitan (en enero, el de junio contaría como otro
+    // pago de IAG del mismo año)
     if (I.iag) I.iag = { ...I.iag, ex_dividendo: hoy };
     mover('iag', -1.1);
-    hecho.cambio = `IAG corta hoy (${hoy}) su dividendo (unos 0,048 € por acción, como el de hace un año: unos 31 € brutos y 25 € netos con sus 652,53 acciones, un 0,9 % de su valor) y hoy cae un 1,1 %`;
+    let porAccion = null;
+    if (I.iag) {
+      porAccion = Math.round(0.009 * (I.iag.precio_local > 0 && I.iag.precio > 0 ? I.iag.precio_local : I.iag.precio) * 1e4) / 1e4;
+      I.iag = { ...I.iag, dividendos_pagos: [...(I.iag.dividendos_pagos || []).filter(([d]) => d < sumarDias(hoy, -540)), [sumarDias(hoy, -360), porAccion]] };
+    }
+    hecho.cambio = `IAG corta hoy (${hoy}) su dividendo (unos ${fmtNum(porAccion, 3)} € por acción, como el de hace un año: un 0,9 % de su valor) y hoy cae un 1,1 %`;
   } else if (caso === 'ayer') {
     // la de ayer, como la deja la app: el día normal del banco hecho hace un día (la pone la prueba en S.iaPropio)
     hecho.cambio = 'nada nuevo desde la revisión de ayer (va en los datos)';

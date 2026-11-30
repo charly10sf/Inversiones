@@ -53,7 +53,9 @@ test('«Hoy» es hoy en todas partes: Buenos días, Inicio, el calendario y el w
       const h = id === 'btc' ? (() => { const o = []; for (let k = 40; k >= 1; k--) o.push([sumarDias(hoy, -k), 60000 + k * 10]); return o; })() : serie(fin, f.precio || 10);
       S.hist.instrumentos[id] = h;
       const u = h[h.length - 1], a = h[h.length - 2];
-      if (P[id]) P[id] = { ...P[id], precio: u[1], cierre_anterior: a[1], variacion_dia: (u[1] / a[1] - 1) * 100, fecha: u[0] };
+      // (30 nov) sin estimación de hoy: a las 7 de la mañana los índices no se han movido (desde la 0.9i, los días de bolsa los
+      // datos traen la de hoy, y los fondos contaban como movidos hoy)
+      if (P[id]) P[id] = { ...P[id], precio: u[1], cierre_anterior: a[1], variacion_dia: (u[1] / a[1] - 1) * 100, fecha: u[0], estimado: null };
     }
     S.live = {};
     // 1) a las 7 de la mañana: nada en directo. «Hoy», cero, y el calendario no tiene casilla de hoy

@@ -78,8 +78,9 @@ const PAV_CSS = `
 .pnl-d b { font: 600 12px/1.1 var(--ui); white-space: nowrap; }
 .pnl-d span { font-size: 10.5px; color: var(--texto-2); white-space: nowrap; }
 .pnl-d :is(span, b) i { font-style: normal; }
+.pnl-d b .pnl-k { display: none; }
 .pnl-d.vacio { background: color-mix(in srgb, var(--superficie) 40%, transparent); opacity: .75; }
-@media (max-width: 480px) { .pnl-d { min-height: 50px; padding: 4px; } .pnl-d span { font-size: 9.5px; } .pnl-d b { font-size: 10.5px; letter-spacing: -.02em; } }
+@media (max-width: 480px) { .pnl-d { min-height: 50px; padding: 4px; } .pnl-d span { font-size: 9.5px; } .pnl-d b { font-size: 10.5px; letter-spacing: -.02em; } .pnl-d b.con-k .pnl-l { display: none; } .pnl-d b.con-k .pnl-k { display: inline; } }
 /* 0.8.3b: en 360 px, «+1.200» tampoco cabía: un punto menos de letra y de relleno */
 @media (max-width: 380px) { .pnl-cal { gap: 3px; } .pnl-d { padding: 4px 3px; } .pnl-d b { font-size: 10px; letter-spacing: -.03em; } }
 .mov-t { display: inline-block; padding: 2px 8px; border-radius: var(--r-p); font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--texto) 8%, transparent); }
@@ -804,6 +805,15 @@ const pavChips = (attr, actual, xs) => `<div class="tabs" role="group">${xs.map(
 /* ---------- Día a día ---------- */
 // el cálculo, en el núcleo (cambiosPorDia): Buenos días usa el mismo para «Ayer»
 const pavDias = (M) => cambiosPorDia(M, 420);
+/* la cifra de cada casilla. 30 nov (0.9j): en el móvil, «−2.200» (un día de −2.170 €) no cabía y se cortaba; desde 1.000 €,
+   en las pantallas estrechas va en miles («−2,2k»; la cifra exacta, en la etiqueta de la casilla) */
+function pavCifraDia(e) {
+  if (S.oculto) return '<b>••</b>';
+  const larga = ((e > 0 ? '+' : '') + euCorto(e)).replace(/\s€$/, '<i class="eu"> €</i>'), a = Math.abs(e);
+  if (a < 999.5) return `<b>${larga}</b>`;
+  const k = (e > 0 ? '+' : '') + (a >= 999500 ? fmtNumR(e / 1e6, a >= 9.95e6 ? 0 : 1) + 'M' : fmtNumR(e / 1e3, a >= 9950 ? 0 : 1) + 'k');
+  return `<b class="con-k"><i class="pnl-l">${larga}</i><i class="pnl-k">${k}</i></b>`;
+}
 function pavPnl(M) {
   const ds = pavDias(M);
   if (ds.length < 5) return pavT('c12', L('Día a día', 'Day by day'), `<p class="nota" style="margin:0">${L('Aún no hay precios de suficientes días para contarlo.', 'Not enough days of prices yet.')}</p>`);
@@ -816,7 +826,7 @@ function pavPnl(M) {
   for (let k = 0; k < hueco; k++) celdas += '<i></i>';
   for (let d = 1; d <= nd; d++) {
     const k = `${mes}-${String(d).padStart(2, '0')}`, x = porDia.get(k);
-    celdas += x ? `<div class="pnl-d" style="${pavColor(x.p, 2)}" role="img" aria-label="${esc(`${fechaCorta(k)}: ${S.oculto ? '' : eurS(x.e, 0) + ', '}${pctS(x.p, 2)}`)}"><small>${d}</small><b>${S.oculto ? '••' : ((x.e > 0 ? '+' : '') + euCorto(x.e)).replace(/\s€$/, '<i class="eu"> €</i>')}</b><span>${x.e > 0 ? '<i>▲</i> ' : x.e < 0 ? '<i>▼</i> ' : ''}${pctS(x.p, 1)}</span></div>` : `<div class="pnl-d vacio"><small>${d}</small></div>`;
+    celdas += x ? `<div class="pnl-d" style="${pavColor(x.p, 2)}" role="img" aria-label="${esc(`${fechaCorta(k)}: ${S.oculto ? '' : eurS(x.e, 0) + ', '}${pctS(x.p, 2)}`)}"><small>${d}</small>${pavCifraDia(x.e)}<span>${x.e > 0 ? '<i>▲</i> ' : x.e < 0 ? '<i>▼</i> ' : ''}${pctS(x.p, 1)}</span></div>` : `<div class="pnl-d vacio"><small>${d}</small></div>`;
   }
   const tot = sum(delMes, (x) => x.e), verdes = delMes.filter((x) => x.e > 0).length;
   const mejor = delMes.reduce((b, x) => (!b || x.e > b.e ? x : b), null), peor = delMes.reduce((b, x) => (!b || x.e < b.e ? x : b), null);

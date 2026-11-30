@@ -150,8 +150,9 @@ test('una acción del radar tiene su gráfica de 1D y de 1S, distintas, con los 
 
 test('sin precios por horas: 1D lo dice y 1S enseña los cierres de la semana (un fondo, y una acción si falla el Worker)', async ({ page, context, errores }) => {
   await conWDC(page, context, { falla: true });
-  // un fondo: no cotiza durante el día
-  await page.evaluate(() => { S.fichaRango = '1D'; const p = S.cartera.posiciones.find((x) => x.instrumento === 'ishares-us'); abrirFicha(p.id, 'resumen'); });
+  // un fondo: no cotiza durante el día. (30 nov) Desde la 0.9i, los indexados traen en intradia.json su curva estimada con
+  // el índice: aquí, uno sin ella (como los que no tienen índice con el que estimarse), sea cual sea el día de los datos
+  await page.evaluate(() => { if (S.intra && S.intra.p) delete S.intra.p['ishares-us']; delete INTRA_MAS['ishares-us']; S.fichaRango = '1D'; const p = S.cartera.posiciones.find((x) => x.instrumento === 'ishares-us'); abrirFicha(p.id, 'resumen'); });
   await expect(page.locator('#fichaGraf .sin-horas')).toContainText('Los fondos tienen un solo precio al día');
   await tocar(page, '#fichaFondo [data-frango="1S"]');
   await expect(page.locator('#fichaGraf svg').first()).toBeVisible();
