@@ -1,18 +1,21 @@
 # 0.8.3 · Banco de la revisión de la cartera con Claude: la revisión automática con la app de verdad (el build), la cartera
 # de prueba y Claude de verdad, para medir tokens, tiempo y coste y leer el JSON. Gasta créditos de la API (cada vuelta,
-# 0,01–0,03 US$ con Haiku): se lanza a mano o al cambiar tests/revision/pedir.cfg en una rama de trabajo de la IA (…-ia o banco-…). Usa
-# ANTHROPIC_BANCO_KEY si existe y, si no, la clave de la app (como el banco de preguntas). El resultado se sube a la rama
-# «banco-revision» (revision/<rama>-<fecha>.json), porque desde las sesiones de Claude no se pueden bajar los artefactos.
+# 0,01–0,03 US$ con Haiku). El resultado se sube a la rama «banco-revision» (revision/<rama>-<fecha>.json), porque desde las
+# sesiones de Claude no se pueden bajar los artefactos.
+# 30 nov 2026 (recorte del gasto, fase 4): SOLO con el secreto ANTHROPIC_BANCO_KEY (workspace de pruebas, con su límite);
+# nunca con la clave de la app, y sin ANTHROPIC_BANCO_KEY no corre. Cambiar tests/revision/pedir.cfg en una rama de trabajo
+# de la IA (…-ia o banco-…) ya NO lo lanza: solo avisa de cuántas vueltas son y lo que gastarían, y se lanza a mano
+# (Actions → «Banco de la revisión» → Run workflow, en esa rama).
 name: Banco de la revisión
 
 on:
   workflow_dispatch:
     inputs:
       variantes:
-        description: "Las vueltas, separadas por comas (vacío = las de tests/revision/pedir.cfg)"
+        description: "Las vueltas, separadas por comas (vacío = las de tests/revision/pedir.cfg). Cada una, 0,01-0,03 US$ con Haiku, de la clave de pruebas"
         type: string
         default: ""
-  # solo en ramas de trabajo de la IA (v0.8.3-ia, banco-…): juntarlas con la de la versión no la vuelve a lanzar
+  # en ramas de trabajo de la IA (v0.8.3-ia, banco-…), un cambio en pedir.cfg solo avisa (trabajo «aviso», sin Claude)
   push:
     branches: ["**-ia", "banco-**"]
     paths: [tests/revision/pedir.cfg]
@@ -25,10 +28,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # con un push no se gasta nada: dice cuántas vueltas hay en pedir.cfg, lo que costarían y cómo lanzarlo
+  aviso:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Lo que gastaría
+        run: |
+          V=$(grep -v '^#' tests/revision/pedir.cfg | tr -d ' \n')
+          N=$(printf '%s' "$V" | tr ',' '\n' | grep -c . || true)
+          MIN=$(awk -v n="$N" 'BEGIN{printf "%.2f", n*0.01}'); MAX=$(awk -v n="$N" 'BEGIN{printf "%.2f", n*0.03}')
+          M="pedir.cfg pide $N vueltas ($V): unos $MIN-$MAX US$ con Haiku, de la clave de pruebas (ANTHROPIC_BANCO_KEY). No se ha lanzado: Actions → «Banco de la revisión» → Run workflow en la rama ${GITHUB_REF_NAME}."
+          echo "::notice title=Banco de la revisión sin lanzar::$M"
+          echo "$M" >> "$GITHUB_STEP_SUMMARY"
+
   revision:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      # sin la clave de pruebas no corre (ni se instala nada): nunca con la de la app
+      - name: ¿Hay clave de pruebas?
+        env:
+          CLAVE: ${{ secrets.ANTHROPIC_BANCO_KEY }}
+        run: |
+          if [ -z "$CLAVE" ]; then echo "::error::Falta el secreto ANTHROPIC_BANCO_KEY (la clave del workspace de pruebas). El banco de la revisión no usa la clave de la app: no se lanza"; exit 1; fi
+
       # sin dejar el token guardado para npm ni Playwright: solo lo usa el paso de subir el resultado
       - uses: actions/checkout@v4
         with:
@@ -48,10 +77,9 @@ jobs:
 
       - name: Revisiones con Claude
         env:
-          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY || secrets.ANTHROPIC_API_KEY }}
+          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY }}
           ENTRADA: ${{ inputs.variantes }}
         run: |
-          if [ -z "$GF_BANCO_ANTHROPIC" ]; then echo "::error::Falta el secreto ANTHROPIC_BANCO_KEY (o ANTHROPIC_API_KEY)"; exit 1; fi
           V="$ENTRADA"; [ -n "$V" ] || V=$(grep -v '^#' tests/revision/pedir.cfg | tr -d ' \n')
           mkdir -p salida
           GF_REV_VARIANTES="$V" GF_REV_SALIDA=$PWD/salida/revision.json npx playwright test tests/revision-claude.spec.js --project=pc --reporter=list --retries=0

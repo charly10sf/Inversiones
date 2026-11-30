@@ -4,8 +4,10 @@
 # antes de publicarla.
 # 0.8.2d (6 nov 2026, «todo con Claude»; Carlos eligió el calendario): antes, cada noche con Gemini y la clave gratis de la
 # Action. Ahora con Claude, que gasta créditos: los MARTES por la noche las 42 con Haiku (~0,25 US$) y los VIERNES por la
-# noche la muestra de 10 con Sonnet (~0,40 US$); unos 2,80 US$ al mes. Con el secreto ANTHROPIC_BANCO_KEY si existe (una
-# clave en un workspace aparte, con su límite) y, si no, la clave de la app (ANTHROPIC_API_KEY, de sus créditos).
+# noche la muestra de 10 con Sonnet (~0,40 US$); unos 2,80 US$ al mes.
+# 30 nov 2026 (recorte del gasto, fase 4): SOLO con el secreto ANTHROPIC_BANCO_KEY (workspace de pruebas, con su límite), nunca
+# con la clave de la app. Sin ANTHROPIC_BANCO_KEY no corre: la programada lo dice con un aviso (sin salir en rojo) y en Ajustes
+# → Cómo va la IA se queda el último banco publicado.
 name: Banco de la IA
 
 on:
@@ -33,10 +35,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: ¿Hay banco en esta rama?
+      - name: ¿Hay banco en esta rama y clave de pruebas?
         id: hay
+        env:
+          CLAVE: ${{ secrets.ANTHROPIC_BANCO_KEY }}
         run: |
-          if [ -f tests/banco.spec.js ] && [ -f tests/banco/preguntas.json ]; then echo "si=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Esta rama no tiene banco de preguntas todavía"; fi
+          if [ ! -f tests/banco.spec.js ] || [ ! -f tests/banco/preguntas.json ]; then echo "::notice::Esta rama no tiene banco de preguntas todavía"; exit 0; fi
+          # nunca con la clave de la app: sin la de pruebas, no corre (a mano, en rojo; la programada, solo un aviso)
+          if [ -z "$CLAVE" ]; then
+            if [ "${{ github.event_name }}" = "schedule" ]; then echo "::warning::Sin el secreto ANTHROPIC_BANCO_KEY: el banco de esta semana no corre (no usa la clave de la app)"; exit 0; fi
+            echo "::error::Falta el secreto ANTHROPIC_BANCO_KEY (la clave del workspace de pruebas). El banco no usa la clave de la app: no se lanza"; exit 1
+          fi
+          echo "si=1" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         if: steps.hay.outputs.si
@@ -56,11 +66,10 @@ jobs:
         if: steps.hay.outputs.si
         timeout-minutes: 98   # el banco guarda lo hecho tras cada pregunta: si se corta, se publica lo que haya
         env:
-          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY || secrets.ANTHROPIC_API_KEY }}
+          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY }}
           GF_BANCO_MUESTRA: ${{ ((github.event_name == 'schedule' && github.event.schedule == '37 21 * * 5') || inputs.muestra) && '1' || '0' }}
         run: |
           mkdir -p salida
-          if [ -z "$GF_BANCO_ANTHROPIC" ]; then echo "::error::Falta el secreto ANTHROPIC_BANCO_KEY (o ANTHROPIC_API_KEY)"; exit 1; fi
           if [ "$GF_BANCO_MUESTRA" = "1" ]; then export GF_BANCO_MOTOR=sonnet GF_BANCO_SALIDA=$PWD/salida/banco-muestra.json; else export GF_BANCO_MOTOR=haiku GF_BANCO_SALIDA=$PWD/salida/banco.json; fi
           npx playwright test tests/banco.spec.js --project=pc --reporter=list || echo "el banco no ha terminado bien"
           ls -la salida || true

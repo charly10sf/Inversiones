@@ -1,17 +1,18 @@
 # 0.8.2 · Banco de la IA con Claude: las 34 preguntas trampa (tests/banco/trampas.json) a la app de verdad (el build), con
 # la cartera de prueba y Claude de verdad, con las reglas del estándar. Solo a mano: cada vuelta gasta créditos de la API
-# (unas 30 preguntas; con Haiku, céntimos; con Sonnet, algo más). Usa el secreto ANTHROPIC_BANCO_KEY si existe (una clave en
-# un workspace aparte con su límite de gasto) y, si no, la clave de la app, ANTHROPIC_API_KEY (Carlos lo eligió el 5 nov:
-# así no tiene que crear otra; gasta de los mismos créditos, unos 3,5 $ por vuelta con los dos modelos). El resultado queda como artefacto
+# (unas 30 preguntas; con Haiku, céntimos; con Sonnet, algo más; unos 3,5 $ por vuelta con los dos modelos). El resultado queda como artefacto
 # («banco-claude-haiku» o «banco-claude-sonnet»), con cada respuesta entera y lo que ha fallado. La 0.8.2 sale cuando pasan
 # las 34 con los dos modelos. «solo» (ids separados por comas) pasa solo esas, para comprobar un arreglo gastando menos.
+# 30 nov 2026 (recorte del gasto, fase 4): SOLO con el secreto ANTHROPIC_BANCO_KEY (una clave de un workspace de pruebas, con su
+# límite de gasto). Nunca con la clave de la app (ANTHROPIC_API_KEY): las vueltas del 5, 18 y 19 nov se la comieron. Sin
+# ANTHROPIC_BANCO_KEY no corre. Por defecto, solo Haiku; Sonnet o los dos, solo si se eligen a mano.
 name: Banco de la IA con Claude
 
 on:
   workflow_dispatch:
     inputs:
       motor:
-        description: "Qué modelo de Claude contesta"
+        description: "Qué modelo de Claude contesta (Haiku, céntimos; Sonnet, la mayor parte de los ~3,5 $ de los dos)"
         type: choice
         options: [haiku, sonnet, los dos]
         default: haiku
@@ -35,12 +36,13 @@ jobs:
       - name: ¿Toca este modelo?
         id: toca
         env:
-          CLAVE: ${{ secrets.ANTHROPIC_BANCO_KEY || secrets.ANTHROPIC_API_KEY }}
+          CLAVE: ${{ secrets.ANTHROPIC_BANCO_KEY }}
         run: |
           if [ "${{ inputs.motor }}" != "los dos" ] && [ "${{ inputs.motor }}" != "${{ matrix.motor }}" ]; then exit 0; fi
           # el banco de la revisión solo va con haiku (la automática es siempre Haiku)
           case "${{ inputs.solo }}" in revision*) if [ "${{ matrix.motor }}" != "haiku" ]; then [ "${{ inputs.motor }}" = "sonnet" ] && echo "::error::El banco de la revisión solo corre con haiku" && exit 1; exit 0; fi;; esac
-          if [ -z "$CLAVE" ]; then echo "::error::Falta el secreto ANTHROPIC_BANCO_KEY (o ANTHROPIC_API_KEY)"; exit 1; fi
+          # sin la clave de pruebas no corre: nunca con la de la app
+          if [ -z "$CLAVE" ]; then echo "::error::Falta el secreto ANTHROPIC_BANCO_KEY (la clave del workspace de pruebas). El banco no usa la clave de la app: no se lanza"; exit 1; fi
           echo "si=1" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v4
@@ -64,7 +66,7 @@ jobs:
         if: steps.toca.outputs.si && !startsWith(inputs.solo, 'fundador') && !startsWith(inputs.solo, 'revision')
         timeout-minutes: 110
         env:
-          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY || secrets.ANTHROPIC_API_KEY }}
+          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY }}
           GF_BANCO_MOTOR: ${{ matrix.motor }}
           GF_BANCO_SOLO: ${{ inputs.solo }}
         run: |
@@ -77,7 +79,7 @@ jobs:
         if: steps.toca.outputs.si && startsWith(inputs.solo, 'fundador')
         timeout-minutes: 110
         env:
-          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY || secrets.ANTHROPIC_API_KEY }}
+          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY }}
           GF_BANCO_MOTOR: ${{ matrix.motor }}
           GF_BANCO_SOLO: ${{ inputs.solo }}
           GF_BANCO_TOPE: ${{ matrix.motor == 'sonnet' && '4' || '1' }}
@@ -91,7 +93,7 @@ jobs:
         if: steps.toca.outputs.si && startsWith(inputs.solo, 'revision') && matrix.motor == 'haiku'
         timeout-minutes: 80
         env:
-          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY || secrets.ANTHROPIC_API_KEY }}
+          GF_BANCO_ANTHROPIC: ${{ secrets.ANTHROPIC_BANCO_KEY }}
           GF_BANCO_SOLO: ${{ inputs.solo }}
           GF_BANCO_TOPE: "1"
         run: |
