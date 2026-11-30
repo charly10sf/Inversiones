@@ -50,7 +50,17 @@ elegir_mercado = P.elegir_mercado
 agrupar_notas = P.agrupar_notas
 import fichas as F  # noqa: E402  (0.7: fichas por empresa con seis factores)
 
-HORAS_INFORME = 2          # como mucho uno cada 2 horas
+# como mucho uno cada 2 horas. 30 nov 2026 (recorte del gasto, fase 4): se puede cambiar sin tocar el código con
+# INFORME_HORAS (en la Action, la variable del repositorio del mismo nombre); vacío o raro, 2 como siempre
+def _horas_informe(v):
+    try:
+        h = float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        return 2
+    return h if 1 <= h <= 24 else 2
+
+
+HORAS_INFORME = _horas_informe(os.environ.get("INFORME_HORAS"))
 MAX_IDEAS = 0               # las ideas ya no van en el informe: salen del escaneo
 # 6 nov 2026: el radar son 2.864 empresas (radar.json + radar-mas.json) y se leen todas. Se baja la prensa de más empresas
 # por pasada (la vuelta entera de Yahoo, unas 18 pasadas) y la IA lee unas 400 por pasada, en 8 peticiones de 50 dentro de un
@@ -744,7 +754,7 @@ def informe_cartera(ruta_inst, dir_anterior, dir_salida):
     if not clave_claude():
         return conservar("sin ANTHROPIC_RADAR_KEY, se deja el anterior")
     if previo.get("generado") and hace_menos_de(previo["generado"], HORAS_INFORME) and not os.environ.get("INFORME_FORZAR"):
-        return conservar("el último tiene menos de 2 horas")
+        return conservar(f"el último tiene menos de {HORAS_INFORME:g} horas")
     if not hay_tiempo("informe", TIEMPO_INFORME):
         return conservar("sin tiempo en esta pasada, se deja el anterior")
     instrumentos = leer(ruta_inst).get("instrumentos") or []

@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       informe:
-        description: "Rehacer el informe aunque tenga menos de 2 horas"
+        description: "Rehacer el informe aunque sea reciente (menos de 2 horas, o las de la variable INFORME_HORAS)"
         type: boolean
         default: false
       ensayo:
@@ -186,6 +186,8 @@ jobs:
           INFORME_DECIDIR: ${{ inputs.ensayo && '1' || '' }}
           # 14 nov 2026 (auditoría): otro modelo solo para la decisión de las ideas (claude-sonnet-5-5). Vacío: el del radar
           CLAUDE_DECIDIR_MODELO: ${{ vars.CLAUDE_DECIDIR_MODELO }}
+          # 30 nov 2026 (recorte del gasto): cada cuántas horas se rehace el informe de la cartera. Vacío: 2
+          INFORME_HORAS: ${{ vars.INFORME_HORAS }}
         run: |
           python scripts/informe.py instrumentos.json anterior salida || echo "el informe no se pudo generar"
 
