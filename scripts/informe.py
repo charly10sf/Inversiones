@@ -88,6 +88,18 @@ DIAS_NOTICIA = 21
 CANDIDATAS = 40             # empresas entre las que decide
 DECISION_V = 6              # sube si cambia lo que devuelve la decisión: así se rehace en la siguiente pasada
 HORAS_DECISION = 20         # la decisión se rehace una vez al día; entre medias solo se mira si hay una noticia gorda
+# 30 nov 2026 (recorte del gasto, fase 4): con la bolsa cerrada, el sábado y el domingo (en Madrid) no se pregunta a la IA
+# por la decisión: se queda la del viernes y entre medias se sigue revisando sin IA (revisar: noticia gorda o números rotos).
+# Ahorra unas 8 decisiones con Sonnet al mes (~0,45 US$). DECIDIR_FINDE=1 (variable del repositorio) vuelve a lo de antes
+DECIDIR_FINDE = os.environ.get("DECIDIR_FINDE", "").strip() in ("1", "si", "sí", "true")
+
+
+def es_finde_madrid(hoy=None):
+    """Si hoy (en Madrid, AAAA-MM-DD) es sábado o domingo."""
+    try:
+        return dt.date.fromisoformat(hoy or hoy_madrid()).weekday() >= 5
+    except ValueError:
+        return False
 # el informe sin búsqueda en internet salvo con INFORME_BUSQUEDA=1 (cada búsqueda, 1 céntimo y unos 8.000 tokens más)
 BUSQUEDA = os.environ.get("INFORME_BUSQUEDA") == "1"
 DIAS_MEMORIA = 14           # lo recomendado en estos días no pasa a "evitar" sin una noticia que cambie la tesis
@@ -1926,6 +1938,10 @@ def main(ruta_inst, dir_anterior, dir_salida):
     informe_cartera(ruta_inst, dir_anterior, dir_salida)
     # una decisión nueva al día (o si cambia su formato); entre medias, solo se revisa si hay una noticia gorda
     viejo = not decision or decision.get("v") != DECISION_V or not hace_menos_de(decision.get("generado") or "", HORAS_DECISION)
+    # 30 nov: el fin de semana se queda la del viernes (si la hay y es del formato de ahora)
+    if viejo and decision and decision.get("v") == DECISION_V and es_finde_madrid() and not DECIDIR_FINDE:
+        print("escaneo: fin de semana, se queda la decisión del viernes (sin IA)")
+        viejo = False
     valores_dec = con_ideas_previas(valores, todas, decision)
     if not viejo and valores:
         decision = revisar(decision, lectura, valores_dec)

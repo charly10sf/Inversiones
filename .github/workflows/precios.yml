@@ -188,6 +188,8 @@ jobs:
           CLAUDE_DECIDIR_MODELO: ${{ vars.CLAUDE_DECIDIR_MODELO }}
           # 30 nov 2026 (recorte del gasto): cada cuántas horas se rehace el informe de la cartera. Vacío: 2
           INFORME_HORAS: ${{ vars.INFORME_HORAS }}
+          # 30 nov 2026: «1» para que la IA decida también el sábado y el domingo (vacío: no, se queda la del viernes)
+          DECIDIR_FINDE: ${{ vars.DECIDIR_FINDE }}
         run: |
           python scripts/informe.py instrumentos.json anterior salida || echo "el informe no se pudo generar"
 

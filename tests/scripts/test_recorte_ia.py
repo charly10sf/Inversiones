@@ -68,5 +68,25 @@ class HorasInforme(unittest.TestCase):
         self.assertIn("INFORME_HORAS: ${{ vars.INFORME_HORAS }}", yml)
 
 
+class DecidirFinde(unittest.TestCase):
+    def test_sabado_y_domingo(self):
+        self.assertTrue(I.es_finde_madrid("2026-12-05"))   # sábado
+        self.assertTrue(I.es_finde_madrid("2026-12-06"))   # domingo
+        self.assertFalse(I.es_finde_madrid("2026-12-07"))  # lunes
+        self.assertFalse(I.es_finde_madrid("2026-12-04"))  # viernes
+        self.assertFalse(I.es_finde_madrid("raro"))
+
+    def test_por_defecto_no_decide_el_finde(self):
+        self.assertFalse(I.DECIDIR_FINDE)
+
+    def test_la_action_la_pasa(self):
+        yml = (FLUJOS / "precios.yml").read_text(encoding="utf-8")
+        self.assertIn("DECIDIR_FINDE: ${{ vars.DECIDIR_FINDE }}", yml)
+
+    def test_el_finde_se_queda_la_del_viernes(self):
+        src = (RAIZ / "scripts" / "informe.py").read_text(encoding="utf-8")
+        self.assertIn('if viejo and decision and decision.get("v") == DECISION_V and es_finde_madrid() and not DECIDIR_FINDE:', src)
+
+
 if __name__ == "__main__":
     unittest.main()

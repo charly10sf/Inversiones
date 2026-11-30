@@ -622,9 +622,9 @@ test('0.8.2b: en el reducido, menos salida y búsquedas, una sola búsqueda, sin
     expect([vistas.at(-1).cuerpo.max_tokens, vistas.at(-1).cuerpo.tools[0].max_uses]).toEqual([30000, 5]);
     // dos búsquedas en una petición, para nadie
     expect((await pedir('uid-s3', { ...pedido, pregunta: 'recorte3aaa', tools: [busq(1), busq(1)] }, env)).status).toBe(400);
-    // un modelo sin precio: el reducido no (el techo no sabría contarlo); el alto, sí
+    // un modelo sin precio: nadie (el techo no sabría contarlo; desde el 30 nov, con el techo del mes, tampoco el alto)
     expect((await pedir('uid-s4', { ...pedido, model: 'claude-otro-1', pregunta: 'recorte4aaa' }, env, RED)).status).toBe(400);
-    expect((await pedir('uid-s5', { ...pedido, model: 'claude-otro-1', pregunta: 'recorte5aaa' }, env)).status).toBe(200);
+    expect((await pedir('uid-s5', { ...pedido, model: 'claude-otro-1', pregunta: 'recorte5aaa' }, env)).status).toBe(400);
   });
 });
 
@@ -892,4 +892,55 @@ test('19 nov: el 403 «reglas» no gasta un hueco de la ráfaga por minuto', asy
     expect((await pedir('uid-rr', PEDIDO, env, a)).status).toBe(200);
     expect((await pedir('uid-rr', PEDIDO, env, a)).status).toBe(429);
   });
+});
+
+// 30 nov 2026 (recorte del gasto, fase 4): el techo del mes para toda la IA de la app y el tope por correo del nivel alto
+const gastadoMes = async (env) => (await env.CUOTAS.get(env.CUOTAS.idFromName(' techo-mes')).fetch('https://x/techo', { method: 'POST', body: JSON.stringify({ op: 'ver', dia: new Date().toISOString().slice(0, 7) }) }).then((r) => r.json()));
+test('30 nov: el techo del mes cuenta lo de los dos niveles y, al llegar, para a todos con «techo»', async () => {
+  const env = { ...ENV, CUOTAS: cuotasDeMentira(), CLAUDE_TECHO_MES: '1.2', CLAUDE_GASTO_ALTO: '100', CLAUDE_GASTO_REDUCIDO: '100', CLAUDE_TECHO_REDUCIDO: '100' };
+  // Sonnet: 20.000 de entrada, 4.000 de salida y 2 búsquedas = 0,04 + 0,04 + 0,02 = 0,10 $
+  const uso = { input_tokens: 20000, output_tokens: 4000, server_tool_use: { web_search_requests: 2 } };
+  await con(conUso(uso, true), async () => {
+    expect((await pedirYCerrar('uid-m1', { ...SONNET, stream: true, pregunta: 'mes1aaaaaa' }, env, {})).status).toBe(200);
+    expect((await pedirYCerrar('uid-m2', { ...SONNET, stream: true, pregunta: 'mes2aaaaaa' }, env, RED)).status).toBe(200);
+    const t = await gastadoMes(env);
+    expect(t.g).toBeCloseTo(0.2, 6);
+    expect(t.p).toBe(0);
+    expect(t.dia).toBe(new Date().toISOString().slice(0, 7));
+  });
+  await con(conUso({ input_tokens: 2000000, output_tokens: 1 }), async (vistas) => {
+    // una del alto que cuesta 1 $ (Haiku con más de 100.000 de entrada): se pasa del mes y la siguiente no entra, para nadie
+    expect((await pedirYCerrar('uid-m3', { ...HAIKU, pregunta: 'mes3aaaaaa' }, env, {})).status).toBe(200);
+    let r = await pedir('uid-m4', { ...HAIKU, pregunta: 'mes4aaaaaa' }, env);
+    expect(r.status).toBe(429);
+    expect(await r.json()).toEqual({ error: 'techo' });
+    r = await pedir('uid-m5', { ...HAIKU, pregunta: 'mes5aaaaaa' }, env, RED);
+    expect(await r.json()).toEqual({ error: 'techo' });
+    // ni las tareas
+    r = await pedir('uid-m6', tareaDe('mes6aaaaaa'), env);
+    expect(await r.json()).toEqual({ error: 'techo' });
+    expect(vistas.length).toBe(1);
+  });
+});
+
+test('30 nov: el nivel alto tiene un tope de gasto al día por correo también en el chat', async () => {
+  const env = { ...ENV, CUOTAS: cuotasDeMentira(), CLAUDE_GASTO_ALTO: '0.13' };
+  const uso = { input_tokens: 20000, output_tokens: 4000, server_tool_use: { web_search_requests: 2 } };
+  await con(conUso(uso, true), async (vistas) => {
+    expect((await pedirYCerrar('uid-a1', { ...SONNET, stream: true, pregunta: 'altoA1aaaa' }, env, {})).status).toBe(200);
+    // lleva 0,10 $: lo más que puede costar la siguiente (4.096 de salida con Sonnet, 0,04 $) ya no cabe en 0,13
+    const r = await pedir('uid-a1', { ...SONNET, stream: true, pregunta: 'altoA2aaaa' }, env);
+    expect(r.status).toBe(429);
+    expect(await r.json()).toEqual({ error: 'tope-diario' });
+    // otro del nivel alto, con su correo, sigue
+    expect((await pedirYCerrar('uid-a2', { ...SONNET, stream: true, pregunta: 'altoA3aaaa' }, env, { email: 'otra@prueba.com' })).status).toBe(200);
+    expect(vistas.length).toBe(2);
+  });
+});
+
+test('30 nov: los topes nuevos por defecto (4,5 $ al mes, 1,5 $ al día en el alto y 1 $ al día para todo el reducido)', async () => {
+  const src = await import('node:fs').then((fs) => fs.readFileSync(new URL('../worker/src/index.js', import.meta.url), 'utf8'));
+  expect(src).toMatch(/const CLAUDE_TECHO_MES = 4\.5, CLAUDE_GASTO_ALTO = 1\.5;/);
+  expect(src).toMatch(/CLAUDE_TECHO_REDUCIDO = 1;/);
+  expect(src).toMatch(/CLAUDE_GASTO_REDUCIDO = 0\.5,/);
 });

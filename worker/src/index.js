@@ -525,7 +525,14 @@ const CLAUDE_MAX_SALIDA = 32000, CLAUDE_MAX_CUERPO = 2.5e6, CLAUDE_MAX_BUSQUEDAS
 // 0.8.2b: el nivel reducido (todo el que no está en CLAUDE_EMAILS). Cifras de Carlos (6 nov, 18:15): 5 preguntas al día para
 // el resto, 20 para el nivel alto (arriba) y 4 US$ al día de techo para todo el reducido. Se cambian aquí o con la variable
 // del mismo nombre en el Worker
-const CLAUDE_POR_DIA_REDUCIDO = 5, CLAUDE_RONDAS_REDUCIDO = 15, CLAUDE_FONDO_REDUCIDO = 3, CLAUDE_TECHO_REDUCIDO = 4;
+// 30 nov 2026 (recorte del gasto, fase 4; Carlos: «hazlo tú todo»): el techo del reducido baja de 4 a 1 US$ al día entre todos
+const CLAUDE_POR_DIA_REDUCIDO = 5, CLAUDE_RONDAS_REDUCIDO = 15, CLAUDE_FONDO_REDUCIDO = 3, CLAUDE_TECHO_REDUCIDO = 1;
+// 30 nov 2026 (recorte del gasto, fase 4): el peor caso de un mes, acotado. Un techo del MES para toda la IA de la app (los dos
+// niveles, preguntas y tareas): CLAUDE_TECHO_MES US$, por debajo del límite del workspace «Toisón app» en la Console (5 US$),
+// para que al llegar la app lo diga (error «techo», como el del día) y no se apague la clave para todos. Y en el nivel alto,
+// que no tenía tope de dinero en el chat, CLAUDE_GASTO_ALTO US$ al día por correo (preguntas y tareas juntas; las tareas
+// siguen con su tope de CLAUDE_GASTO_TAREAS_ALTO). Lo de verdad son céntimos al día: ninguno de los dos frena el uso normal
+const CLAUDE_TECHO_MES = 4.5, CLAUDE_GASTO_ALTO = 1.5;
 // revisión aparte del 6 nov: en el nivel reducido, además, un tope de gasto por correo y día (así uno solo no se lleva el
 // techo de todos), menos salida y menos búsquedas por petición (para que el peor caso de cada una sea pequeño), y sin el
 // doble de entrada en las rondas siguientes
@@ -613,7 +620,7 @@ function sinTtl(x) {
   return o;
 }
 // el nombre del contador del techo: con un espacio delante no puede ser un correo
-const NOMBRE_TECHO = ' techo-reducido';
+const NOMBRE_TECHO = ' techo-reducido', NOMBRE_TECHO_MES = ' techo-mes';
 // 0.9 (auditoría del 4 nov): el tamaño en caracteres no frena el gasto (un PDF comprimido trae cientos de páginas). Tope de
 // tokens de entrada, contados gratis con /v1/messages/count_tokens solo cuando la petición es grande o lleva adjuntos, y
 // tope de adjuntos por petición
@@ -808,7 +815,8 @@ async function claude(req, env, cors, res, ctx) {
   // revisión aparte de la sesión 4: el que se comprueba es el que se manda
   c.model = String(c.model).toLowerCase();
   // 0.8.2b: en el nivel reducido, solo los modelos con precio conocido (sin él, el techo no sabría contarlos)
-  if (reducido && !PRECIOS_CLAUDE[String(c.model).toLowerCase()]) return res({ error: 'peticion', motivo: 'modelo' }, 400);
+  // sin precio, el techo no sabría contarlo: desde el techo del mes (30 nov), para los dos niveles
+  if (!PRECIOS_CLAUDE[String(c.model).toLowerCase()]) return res({ error: 'peticion', motivo: 'modelo' }, 400);
   const maxSalida = Number(env.CLAUDE_MAX_SALIDA) || CLAUDE_MAX_SALIDA;
   if (!Number.isInteger(c.max_tokens) || c.max_tokens < 1 || c.max_tokens > maxSalida) return res({ error: 'peticion', motivo: 'max_tokens' }, 400);
   if (!Array.isArray(c.messages) || !c.messages.length) return res({ error: 'peticion', motivo: 'messages' }, 400);
@@ -894,16 +902,19 @@ async function claude(req, env, cors, res, ctx) {
     // 0.8.2d: una tarea que no cabe en el tope de su correo se dice como «sin tareas» (no como «sin preguntas»: una pregunta
     // corta aún puede caber, y la app apartaría la IA hasta mañana); en el reducido, si era con Sonnet, «sin A fondo» (la app
     // la repite con Haiku, que cuesta mucho menos)
-    const limites = topes.techo != null
+    // 30 nov: el alto, con su tope por correo también en el chat, y los dos niveles, con el techo del mes (su «día» es el mes)
+    const mes = dia.slice(0, 7);
+    const limites = [...(topes.techo != null
       ? [[correo, numEnv(env.CLAUDE_GASTO_REDUCIDO, CLAUDE_GASTO_REDUCIDO), modelo === MODELO_FONDO ? 'tope-fondo' : tarea ? 'tope-tareas' : 'tope-diario'], [NOMBRE_TECHO, topes.techo, 'techo']]
-      : tarea ? [[correo, numEnv(env.CLAUDE_GASTO_TAREAS_ALTO, CLAUDE_GASTO_TAREAS_ALTO), 'tope-tareas']] : [];
+      : [[correo, tarea ? numEnv(env.CLAUDE_GASTO_TAREAS_ALTO, CLAUDE_GASTO_TAREAS_ALTO) : numEnv(env.CLAUDE_GASTO_ALTO, CLAUDE_GASTO_ALTO), tarea ? 'tope-tareas' : 'tope-diario']]),
+      [NOMBRE_TECHO_MES, numEnv(env.CLAUDE_TECHO_MES, CLAUDE_TECHO_MES), 'techo', mes]];
     if (limites.length) {
       reserva = reservaMax(modelo, entrada, cuerpo.max_tokens, busquedas);
-      for (const [nombre, tp, err] of limites) {
+      for (const [nombre, tp, err, periodo] of limites) {
         let t;
-        try { t = await techo(env, 'reservar', { dia, techo: tp, reserva }, nombre); } catch (e) { await soltar(); return res({ error: 'cuotas' }, 503); }
+        try { t = await techo(env, 'reservar', { dia: periodo || dia, techo: tp, reserva }, nombre); } catch (e) { await soltar(); return res({ error: 'cuotas' }, 503); }
         if (!t || !t.ok) { await soltar(); return res({ error: err }, 429); }
-        apartados.push([nombre, t.dia || dia]);
+        apartados.push([nombre, t.dia || periodo || dia]);
       }
     }
     let q;
@@ -937,7 +948,7 @@ async function claude(req, env, cors, res, ctx) {
   }
   if (r.ok) {
     let cuerpoApp = r.body;
-    // en el nivel reducido, una copia de la respuesta se lee aquí para saber cuánto ha costado
+    // una copia de la respuesta se lee aquí para saber cuánto ha costado (desde el 30 nov, en los dos niveles: el techo del mes)
     if (reserva && r.body) {
       const [a, b] = r.body.tee(), enDirecto = /event-stream/i.test(r.headers.get('content-type') || '') || cuerpo.stream === true;
       cuerpoApp = a;
