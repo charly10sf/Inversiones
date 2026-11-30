@@ -81,7 +81,8 @@ test('«Tu mes» en Hoy: los pasos de «Haz esto» con su confianza, y lo de dec
 test('marcar un paso hecho baja el número del botón y llena el aro', async ({ page }) => {
   await fundador(page); await abrirPaso(page);
   const antes = await page.evaluate(() => pendientesMes(mesRuta(S.M)));
-  await page.locator('.pp-rcol .tarea.pp-paso:not(.pp-decidir) .t-check').first().click();
+  // (30 nov) con tocar: la hoja del perfil se abre sola a veces encima (en «Pruebas», run 46494473108)
+  await tocar(page, '.pp-rcol .tarea.pp-paso:not(.pp-decidir) .t-check');
   await expect(page.locator('#pasoTop .pb-n')).toHaveText(antes - 1 ? String(antes - 1) : '✓');
   await expect(page.locator('.pp-aro')).not.toHaveAttribute('style', /--p:0\b/);
 });
