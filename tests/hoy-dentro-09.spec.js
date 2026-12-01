@@ -90,6 +90,9 @@ test('Rendimiento: el marcador cuadra con la gráfica y con el índice', async (
   // (30 nov) y si se ha abierto sola una hoja encima (en «Pruebas», «¿Qué se ha mejorado?» a media prueba), se quita
   await expect(async () => {
     await quitarCapas(page);
+    // (1 dic) en el ordenador, con los avisos de arriba (el perfil, las novedades y, desde diciembre, «Tu año»), la mitad
+    // de la gráfica queda por debajo de la pantalla y el ratón no llega: primero, a la vista
+    await page.locator('#grafEvo svg').scrollIntoViewIfNeeded();
     const box = await page.locator('#grafEvo svg').boundingBox();
     await page.mouse.move(box.x + box.width * 0.4 + 3, box.y + box.height * 0.5);
     await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.5);

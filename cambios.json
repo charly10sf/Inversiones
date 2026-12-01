@@ -1,6 +1,23 @@
 {
  "versiones": [
   {
+   "v": "0.9k",
+   "f": "2026-12-01",
+   "h": "02:00",
+   "t": "La cifra de hoy de cada fondo, bien también el día de la aportación",
+   "commits": [
+    {
+     "cuando": "2026-12-01 02:00",
+     "asunto": "Lo de hoy de cada pieza sin la aportación pendiente; novedades en inglés; tres pruebas que fallaban de noche o a ratos",
+     "detalle": [
+      "piezasCartera: el % de hoy, sobre el valor sin la aportación automática de hoy que aún no tiene precio.",
+      "en.json: lo que faltaba de la 0.9i, 0.9d, 0.9b, 0.9a y 0.8.6c–e; prueba nueva tests/novedades-ingles.spec.js.",
+      "Pruebas: fondos-estimados con una aportación pendiente siempre, hoy-dentro-09 con la gráfica a la vista (en diciembre sale «Tu año» arriba) y lista-seguimiento-086 mide hasta que el panel se queda quieto."
+     ]
+    }
+   ]
+  },
+  {
    "v": "0.9j",
    "f": "2026-11-30",
    "h": "21:30",

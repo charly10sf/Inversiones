@@ -28,6 +28,9 @@ test('un fondo con estimación cuenta hoy con ella, con «≈», y el valor liqu
     // el de renta fija, sin estimación: su valor de ayer
     Object.assign(P['nb-short'], { fecha: ayer });
     delete P['nb-short'].estimado;
+    // (1 dic) con una aportación automática de hoy todavía sin precio, siempre: el día de la aportación, «hoy» de la pieza
+    // salía con +4,87 % en vez de +5 % (la aportación pendiente contaba en la base)
+    S.cartera.aportaciones = (S.cartera.aportaciones || []).map((a) => (a.instrumento === 'ishares-us' ? { ...a, dia: +hoy.slice(8) } : a));
     S.M = calcular();
     pintar();
     const f = S.M.filas.find((x) => x.inst.id === 'ishares-us'), em = S.M.filas.find((x) => x.inst.id === 'vanguard-em');
@@ -44,10 +47,11 @@ test('un fondo con estimación cuenta hoy con ella, con «≈», y el valor liqu
     const serie = serieCartera({ filas: [f2] }, 10), vAnt = serie.find((x) => x.d === antier), vAyer = serie.find((x) => x.d === ayer), vHoy = serie.find((x) => x.d === hoy);
     const ctx = fichaTexto(f);
     const b = binds(S.M);
-    return { ayer, hoy, f: { precio: f.precio, varDia: f.varDia, dia: f.dia, uds: f.uds, est: !!f.est, vl: f.est && f.est.vl, fecha: f.fecha, diaViejo: f.diaViejo },
+    return { ayer, hoy, pendiente: f.pendiente, f: { precio: f.precio, varDia: f.varDia, dia: f.dia, uds: f.uds, est: !!f.est, vl: f.est && f.est.vl, fecha: f.fecha, diaViejo: f.diaViejo },
       em: { precio: em.precio, est: !!em.est }, sp: { hoy: sp.hoy }, nbHoy: nb.hoy, det, tiles,
       saltoAyer: vAyer && vHoy ? vHoy.v - vAyer.v : null, saltoAntier: vAnt && vAyer ? vAyer.v - vAnt.v : null, ctx, pp: b['pp:' + f.pos.id].txt, pd: b['pd:' + f.pos.id].txt };
   });
+  expect(r.pendiente).toBeGreaterThan(0);
   expect(r.f.est).toBe(true);
   expect(r.f.precio).toBeCloseTo(10.71, 6);
   expect(r.f.vl).toBe(10);

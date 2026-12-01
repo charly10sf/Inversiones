@@ -134,11 +134,15 @@ test('el panel «Lo que supondría» sigue a la fila marcada y a la par con el d
   await conLista(page);
   const sup = page.locator('[aria-labelledby="hLsSup"]'), ia = page.locator('[aria-labelledby="hLsIA"]');
   await expect(sup).toBeVisible(); await expect(ia).toBeVisible();
-  // mitad y mitad, misma altura
-  const [a, b] = await Promise.all([sup.boundingBox(), ia.boundingBox()]);
-  expect(Math.abs(a.width - b.width)).toBeLessThan(3);
-  expect(Math.abs(a.height - b.height)).toBeLessThan(3);
-  expect(Math.abs(a.y - b.y)).toBeLessThan(3);
+  // mitad y mitad, misma altura. (1 dic) Hasta que se queden quietos: si la lista se vuelve a pintar justo al medir, uno
+  // de los dos no tiene caja un momento (en «Pruebas», «Cannot read properties of null»)
+  await expect(async () => {
+    const [a, b] = await Promise.all([sup.boundingBox(), ia.boundingBox()]);
+    expect(a && b).toBeTruthy();
+    expect(Math.abs(a.width - b.width)).toBeLessThan(3);
+    expect(Math.abs(a.height - b.height)).toBeLessThan(3);
+    expect(Math.abs(a.y - b.y)).toBeLessThan(3);
+  }).toPass({ timeout: 10000 });
   // por defecto, la primera; al marcar otra, cambia
   const nombres = await page.locator('.ls-tabla tbody .ls-nom b').allInnerTexts();
   await expect(sup).toContainText(`Si metieras 1.000 € en ${nombres[0]}`);

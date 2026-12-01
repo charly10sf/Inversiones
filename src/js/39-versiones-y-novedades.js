@@ -10,6 +10,9 @@
    15 nov publicar como 0.9 lo que llevaba la rama v0.9-rediseno, tras la revisión aparte (claude/sesion-revision-09.md).
    El Paso a paso es del modo fundador: aquí lo ve solo el dueño */
 const NOVEDADES = [
+  { v: '0.9k', f: '2026-12-01', h: '02:00', t: 'La cifra de hoy de cada fondo, bien también el día de la aportación', arreglos: [
+    'En «Tu cartera de un vistazo», el día de tu aportación automática lo de hoy de ese fondo salía algo más bajo (+4,87 % con el fondo a +5 %): contaba como si la aportación que aún no tiene precio también se hubiera movido.',
+  ] },
   { v: '0.9j', f: '2026-11-30', h: '21:30', t: 'Dividendos y Día a día, sin cortes', arreglos: [
     'El próximo dividendo ya anunciado de una acción ya no desaparece de los cobros que vienen cuando el pago del año pasado tiene algo más de un año (le pasaba estos días a IAG con su corte de diciembre). El día del corte, la IA vuelve a saber que la bajada es el dividendo.',
     'En el Día a día del móvil, los días de más de mil euros se cortaban en su casilla: ahora van en miles, como «−2,2k».',

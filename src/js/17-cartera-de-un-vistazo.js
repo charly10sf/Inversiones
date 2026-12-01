@@ -8,14 +8,17 @@ function piezasCartera(M) {
   const por = new Map();
   for (const f of M.filas) {
     if (!(f.valor > 0)) continue;
-    const k = f.inst.id, x = por.get(k) || { id: k, pos: f.pos.id, n: f.inst.corto || f.inst.nombre, dom: f.inst.dominio || null, valor: 0, dia: 0, coste: 0, conDia: false, sinPrecio: false, est: null, fondo: /^Fondo/.test(f.inst.tipo || ''), fecha: f.fecha || null };
+    const k = f.inst.id, x = por.get(k) || { id: k, pos: f.pos.id, n: f.inst.corto || f.inst.nombre, dom: f.inst.dominio || null, valor: 0, vh: 0, dia: 0, coste: 0, conDia: false, sinPrecio: false, est: null, fondo: /^Fondo/.test(f.inst.tipo || ''), fecha: f.fecha || null };
     x.valor += f.valor; x.coste += f.coste || 0;
+    // 1 dic (0.9j): lo de hoy en %, sobre lo que se ha movido hoy: sin la aportación automática de hoy que aún no tiene
+    // precio (cuenta en el valor por lo que costó). El día de la aportación, el S&P 500 a +5 % salía a +4,87 %
+    x.vh += f.valor - (f.pendiente || 0);
     if (f.varDia != null && !f.diaViejo) { x.dia += f.dia || 0; x.conDia = true; }
     if (f.est) x.est = f.est;
     if (f.sinPrecio) x.sinPrecio = true;
     por.set(k, x);
   }
-  const out = [...por.values()].map((x) => ({ ...x, hoy: x.conDia && x.valor - x.dia > 0 ? (x.dia / (x.valor - x.dia)) * 100 : null, total: !x.sinPrecio && x.coste > 0 ? (x.valor / x.coste - 1) * 100 : null, pl: x.valor - x.coste }));
+  const out = [...por.values()].map((x) => ({ ...x, hoy: x.conDia && x.vh - x.dia > 0 ? (x.dia / (x.vh - x.dia)) * 100 : null, total: !x.sinPrecio && x.coste > 0 ? (x.valor / x.coste - 1) * 100 : null, pl: x.valor - x.coste }));
   const ef = sum(M.efectivo.filter((e) => e.importe > 0), (e) => e.importe);
   if (ef > 0) out.push({ id: '_ef', n: L('Efectivo', 'Cash'), valor: ef, efectivo: true, hoy: null, total: null });
   return out.sort((a, b) => b.valor - a.valor);
