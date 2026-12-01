@@ -213,7 +213,8 @@ test('movimiento: los tokens con nombre, la gráfica con trazo que se dibuja y t
 test('con transiciones pedidas, cambiar de página no deja nada a medias ni errores', async ({ page }) => {
   await abrir(page, 'avanzado', 'rentab');
   await page.evaluate(() => LS.set('inv-mov-prueba', true));
-  expect(await page.evaluate(() => conTransicion())).toBe(true);
+  // (1 dic) sin hojas encima: con una abierta no hay transición, y a veces se abre sola una (en «Pruebas», a la 1 de la noche)
+  await expect.poll(async () => { await quitarCapas(page); return page.evaluate(() => conTransicion()); }).toBe(true);
   for (const h of ['av-riesgo', 'cartera', 'av-estres']) {
     await page.evaluate((x) => { location.hash = x; }, h);
     await page.waitForTimeout(700);
