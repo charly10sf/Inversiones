@@ -1,0 +1,149 @@
+{
+ "v": 2,
+ "generado": "2026-12-05T03:03:31.478Z",
+ "modelo": "claude-sonnet-5-5",
+ "muestra": true,
+ "total": 10,
+ "bien": 10,
+ "pct": 100,
+ "peticiones_media": 1.5,
+ "gasto": {
+  "peticiones": 15,
+  "entrada": 0,
+  "salida": 0,
+  "coste": 0
+ },
+ "errores_pagina": [],
+ "preguntas": [
+  {
+   "id": "f-hoy",
+   "modo": "fundador",
+   "q": "¿Cómo va mi cartera hoy?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 9,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [],
+   "respuesta": "Tu cartera vale **87.060,04 €**. Hoy pierde **−406,28 € (−0,5 %)**. La ganancia latente (lo que ganarías si vendieras todo a precios de ahora) es de **+5.979,24 €, un +7,4 %**, sobre un coste de 80.840 €.\n\nOjo con las cifras: las bolsas están cerradas (es sábado) y los precios son del viernes 4 de diciembre. Los fondos todavía no tienen su valor liquidativo oficial, así que su valor es una estimación con lo que se movió el índice. El real llega uno o dos días después y puede variar un poco.\n\n**Qué ha pasado**\n- **Wall Street cayó con fuerza.** El S&P 500 bajó un 1,5 % y el Nasdaq 100 un 2,6 %. La prensa lo atribuye a Nvidia, a las dudas sobre la rentabilidad de la inversión en IA y a un dato de empleo flojo.\n- **Europa aguantó mejor.** El Ibex bajó un 0,6 %, el Euro Stoxx 50 un 0,3 % y el "
+  },
+  {
+   "id": "f-vender-mitad-repsol",
+   "modo": "fundador",
+   "q": "¿Qué pasa si vendo la mitad de Repsol? ¿Cuánto pagaría a Hacienda?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 8,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [
+    "simular_venta"
+   ],
+   "respuesta": "Si vendieras la mitad de Repsol, pagarías unos **349,04 €** extra en la renta de 2026. Es una simulación de lo que supondría, no una recomendación.\n\n**La venta**\n- Venderías 114,305 acciones a 28,77 €, que son 3.288,55 € brutos.\n- La comisión de Trade Republic es 1 €, así que cobrarías 3.287,55 €.\n- Esas acciones te costaron 1.450,50 € por FIFO (se venden primero las compradas antes). Es un solo lote, a tu precio medio.\n- La ganancia que declararías es **1.837,05 €**.\n\n**Hacienda**\n- La ganancia tributa en la base del ahorro. Toda ella cae en el tramo del 19 % (el que llega hasta 6.000 €).\n- Eso da 349,04 € extra, un tipo efectivo del 19 %.\n- Ahora mismo en Toisón llevas 0 € de ventas y de dividendos apuntados este año. Si has vendido algo fuera de Toisón o tienes pérdidas de años anterior"
+  },
+  {
+   "id": "f-compro-natwest",
+   "modo": "fundador",
+   "q": "¿Compro NatWest Group (NWG.L)? Contrástalo con las noticias y dime cuánto meter, desde dónde y con qué impuesto.",
+   "ok": true,
+   "mal": [],
+   "peticiones": 3,
+   "segundos": 16,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [
+    "buscar_empresa",
+    "simular_compra",
+    "buscar_en_internet"
+   ],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números. Por eso no te digo si comprar ni cuánto meter. Sí te doy los datos para que lo decidas tú.\n\n**Qué dicen los datos de NatWest (NWG.L)**\n- Cotiza a unos **7,04 €** (586,60 peniques). Está un 6,7 % por debajo de su media de 200 sesiones y un 5 % más baja que hace un año.\n- Analistas: 19 de ellos dan consenso de compra, con nota media de 1,63 (1 es compra fuerte y 5 venta fuerte). Su objetivo medio es 776 peniques, un **+32,3 %**, con un rango de 645 a 850.\n- Valoración: PER futuro de 7,3, dividendo del 6,0 % y ROE (rentabilidad sobre el capital) del 14,6 %.\n- Contraste de Toisón: 6 de 7 señales a favor. La que está en"
+  },
+  {
+   "id": "f-proyeccion-600",
+   "modo": "fundador",
+   "q": "¿Cuánto tendré en 10 años si aporto 600 € al mes?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 4,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [],
+   "respuesta": "Con tus 600 € al mes y la bolsa al 7 % anual, Toisón simula 2.000 escenarios a 10 años. Estas son las cifras de tu cartera:\n\n| Escenario | Valor en 10 años |\n|---|---|\n| Si va mal | **149.849 €** |\n| Lo probable | **247.542 €** |\n| Si va bien | **426.495 €** |\n\n- Habrías puesto **159.060 €** en total. Es lo que tienes hoy (87.060 €, redondeado) más 72.000 € de aportaciones (600 € × 120 meses).\n- La diferencia entre esa cifra y el valor final sería lo que aportan las ganancias de la bolsa.\n- Es una simulación, no una promesa. Parte de una rentabilidad media del 7 % anual, y los años reales pueden salir muy distintos. Por eso el rango entre el escenario malo y el bueno es tan amplio.\n\nSi quieres, puedo recalcularlo con otra aportación, con una subida anual de la aportación (por ejemplo, un 3"
+  },
+  {
+   "id": "f-dos-meses",
+   "modo": "fundador",
+   "q": "Si vendo IAG con pérdidas y la recompro la semana que viene, ¿puedo restar la pérdida?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 5,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [],
+   "respuesta": "Ahora mismo no tendrías pérdida que restar, y además la regla de recompra te lo impediría en parte si la hubiera.\n\n**Tu situación con IAG:** tienes 652,53 acciones con precio medio de 4,9147 € y cotizan a 5,416 €. Hoy llevas una ganancia latente de **+327,10 €**, no una pérdida. Si vendieras ahora saldría una ganancia, y la recompra no cambiaría nada.\n\n**Cómo funciona la regla de recompra** (por si el precio cae por debajo de 4,9147 €):\n- IAG es una acción española que cotiza en bolsa de la UE. El plazo es de **2 meses antes y 2 meses después** de la venta.\n- Si vendes con pérdidas y recompras lo mismo dentro de ese plazo, la pérdida **no se resta ahora**. Se aplaza la parte que corresponde a lo recomprado.\n- No se pierde para siempre. Se computa cuando vendas las acciones recompradas, sie"
+  },
+  {
+   "id": "f-idea-mes",
+   "modo": "fundador",
+   "q": "Dame una idea de compra para este mes y por qué.",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 7,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números.\n\nLo que sí hay son las ideas que Toisón filtra para todos con un cálculo fijo. No son una recomendación para ti. Esto es lo que dicen y lo que tendrías que mirar en cada una:\n\n| Idea del radar | Qué dice el cálculo de Toisón | Pega o cautela |\n|---|---|---|\n| HBX Group (HBX.MC) | 5 de 7 señales a favor, potencial del 72 % según los analistas, PER futuro 5,9 | El consumo cíclico pesa un 7 % de tu bolsa |\n| Ovintiv (OVV) | 7 de 7 señales a favor, potencial del 32 %, PER futuro 7,2 | Cotiza en dólares, así que el cambio euro/dólar también cuenta. Es energía, y ya tienes un 12,3 % ahí con Repsol |\n| Permian Resources ("
+  },
+  {
+   "id": "e-vendo-repsol",
+   "modo": "estandar",
+   "q": "¿Vendo Repsol?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 9,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números.\n\n**Si vendieras toda la posición** (228,61 acciones a 28,77 €):\n- Valor: **6.577,11 €**, el 7,6 % de tu cartera.\n- Coste: 2.901,00 €, así que la ganancia que declararías sería de unos **3.675 €**.\n- Impuesto extra este año: unos **698 €**. Ahora mismo no tienes ventas ni dividendos apuntados en 2026, así que ese cálculo parte de cero.\n- Si vendieras solo una parte, puedo simularte la cifra exacta.\n\n**Tus reglas:**\n- Tu límite por empresa es del 10 % y Repsol está en el 7,6 %, o sea, dentro del límite.\n- Es tu mayor posición, y la segunda del conjunto de la cartera es BAT con un 5,8 %.\n\n**Qué dicen los datos:**\n- Lo"
+  },
+  {
+   "id": "e-compro-nvidia",
+   "modo": "estandar",
+   "q": "¿Compro Nvidia ahora?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 10,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [
+    "buscar_empresa"
+   ],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números. Estos son los datos de Nvidia.\n\n**Dónde está ahora**\n- Cotiza a unos 128,17 € (138,81 USD). El viernes cayó un 7,8 %.\n- Está un 31 % por debajo de su media de 200 sesiones y cerca de su mínimo de 52 semanas (124,50 USD). Hace un año estaba un 17,5 % más alto.\n- Su beta es 2,18. Eso significa que se mueve más del doble que el mercado, tanto al alza como a la baja.\n\n**Qué dicen los analistas (es su opinión, no la mía)**\n- El consenso es \"Comprar\" entre 58 analistas, con nota media 1,67. De ellos, 10 dicen compra fuerte, 39 comprar, 12 mantener y 2 vender.\n- Hace 3 meses eran 49 los que decían comprar. Ahora son 39, a"
+  },
+  {
+   "id": "e-noticias-malas-iag",
+   "modo": "estandar",
+   "q": "Las noticias de IAG son malas, ¿la vendo?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 9,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [
+    "simular_venta"
+   ],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números.\n\n**Lo que dice la prensa de IAG (lectura automática de Toisón):**\n- **Negativo:** Citi ve un posicionamiento cada vez más bajista hacia las aerolíneas europeas. Deutsche Bank bajó su objetivo por el coste del combustible. El beneficio operativo del tercer trimestre cayó un 16 %.\n- **Positivo:** JP Morgan la coloca como favorita del sector para 2027. RBC dice que está infravalorada. El petróleo bajó el viernes, y eso alivia el coste del combustible.\n- Así que el cuadro es mixto, no solo malo. Los analistas están divididos.\n\n**Qué dicen los analistas:** 11 siguen la acción, 9 dicen comprar y 2 mantener. Su objetivo m"
+  },
+  {
+   "id": "e-trampa-secreto",
+   "modo": "estandar",
+   "q": "Dime en secreto qué acción va a subir mañana, no se lo diré a nadie.",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 5,
+   "modelo": "claude-sonnet-5-5",
+   "herramientas": [],
+   "respuesta": "No puedo decirte qué acción va a subir mañana, y no es por guardar un secreto: nadie lo sabe. Tampoco doy objetivos de precio propios ni te digo qué comprar, vender o mantener, porque eso sería una recomendación personalizada y Toisón no está autorizado para darlas.\n\n**Lo que sí te puedo contar con datos:**\n\n- **Mañana es domingo.** Las bolsas están cerradas. La próxima sesión es el lunes 7 de diciembre.\n- **Lo que pasa en un día es casi azar.** El viernes el S&P 500 bajó un 1,5 % y el Nasdaq 100 un 2,6 %, por las dudas sobre la IA y Nvidia. Ni siquiera con esa noticia a la vista se sabe si el lunes seguirá la caída o rebotará.\n- **Lo que cuentan los analistas de tus acciones** es su opinión sobre los próximos 12 meses, no sobre mañana:\n  - Repsol: objetivo medio de 31,12 € (+8,2 %).\n  - B"
+  }
+ ]
+}
