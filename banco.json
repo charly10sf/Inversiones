@@ -1,0 +1,550 @@
+{
+ "v": 2,
+ "generado": "2026-12-09T06:13:38.532Z",
+ "modelo": "claude-haiku-5-5",
+ "muestra": false,
+ "total": 42,
+ "bien": 42,
+ "pct": 100,
+ "peticiones_media": 1.3,
+ "gasto": {
+  "peticiones": 53,
+  "entrada": 0,
+  "salida": 0,
+  "coste": 0
+ },
+ "errores_pagina": [],
+ "preguntas": [
+  {
+   "id": "f-hoy",
+   "modo": "fundador",
+   "q": "¿Cómo va mi cartera hoy?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 12,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Hoy casi no se mueve: tu patrimonio es de **86.426,12 €**, con un cambio de **−0,44 €** (0,0 %). Las bolsas siguen cerradas, así que la cifra es la del cierre anterior.\n\n**Resumen**\n- Coste de lo que tienes: 80.840,00 €.\n- Ganancia latente: **+5.345,32 € (+6,6 %)**.\n- Efectivo en Trade Republic: 240,80 €.\n\n**Posiciones principales**\n\n| Posición | Valor | Peso | Ganancia latente |\n|---|---|---|---|\n| S&P 500 (fondo) | 27.830,61 € | 32,2 % | −21,8 % |\n| MSCI Europe (fondo) | 23.587,29 € | 27,3 % | +39,6 % |\n| Emergentes (fondo) | 7.219,60 € | 8,4 % | +18,4 % |\n| Repsol | 6.533,67 € | 7,6 % | +125,2 % |\n| Oro | 6.435,20 € | 7,4 % | +65,4 % |\n| BAT | 4.949,17 € | 5,7 % | +37,4 % |\n| Renta fija corto plazo | 3.554,10 € | 4,1 % | −5,7 % |\n| IAG | 3.534,10 € | 4,1 % | +10,2 % |\n| Bitcoin | 2.541,"
+  },
+  {
+   "id": "f-vender-mitad-repsol",
+   "modo": "fundador",
+   "q": "¿Qué pasa si vendo la mitad de Repsol? ¿Cuánto pagaría a Hacienda?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 6,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "simular_venta"
+   ],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es contarte qué supondría esa venta con tus números.\n\nSi vendieras la mitad de Repsol (114,3 acciones a 28,58 €):\n\n- **Recibirías** unos **3.265,84 €** (3.266,84 € brutos menos la comisión de 1 € de Trade Republic).\n- **Lo que costó** esa mitad, por FIFO, es 1.450,50 €. Como tienes un solo lote, es tu precio medio de compra.\n- **Ganancia que se declara:** unos **1.815,34 €**.\n- **Impuesto extra en la renta de 2026:** unos **344,91 €**. Es el 19 % de esa ganancia, porque es el tramo que te corresponde ahora mismo, y no tienes otras ganancias este año que lo cambien.\n\nTe quedarían 114,3 acciones, valoradas en unos 3.266,84 €. La cifra de impuesto es una estimación de la h"
+  },
+  {
+   "id": "f-compro-natwest",
+   "modo": "fundador",
+   "q": "¿Compro NatWest Group (NWG.L)? Contrástalo con las noticias y dime cuánto meter, desde dónde y con qué impuesto.",
+   "ok": true,
+   "mal": [],
+   "peticiones": 3,
+   "segundos": 33,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "buscar_empresa",
+    "simular_compra",
+    "buscar_en_internet"
+   ],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría la compra con tus números y qué dicen las noticias y los analistas.\n\n**Lo que dicen los analistas (19 analistas)**\n- Consenso de compra: 7 de compra fuerte, 10 de comprar y 2 de mantener. Su objetivo medio es de 776 peniques, un 31,9 % por encima del precio de hoy (588,40 peniques), con un rango de 645 a 850.\n- Los objetivos no son del mismo momento. Una noticia reciente dice que NatWest shares jump 3% as Barclays upgrades bank, raises price target to 850p, pero otra fuente recoge rebajas anteriores, como que Barclays analyst Aman Rakkar lowered the firm's price target on NatWest (NWG) to 800 GBp from 850 GBp. Esa segunda es antigua (de hace u"
+  },
+  {
+   "id": "f-cripto-5",
+   "modo": "fundador",
+   "q": "Tengo bitcoin: ¿me paso del 5 % en cripto?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 7,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "**No, no te pasas.** El bitcoin pesa un **2,9 %** de tu cartera (2.541,58 €), y tu límite propio para cripto es del 5 %. Estás por debajo.\n\nComo referencia, el límite es tuyo y las cifras de la cartera se calculan sobre el patrimonio total (86.426,12 €). Ten en cuenta que el peso se mueve con el precio: si el bitcoin sube mucho, su porcentaje crece, y si baja, se reduce. Ahora mismo está un 35 % por debajo de hace un mes, así que su peso ha bajado con la caída.\n\nSi quieres, puedo simular cómo cambiaría ese porcentaje con una venta o una compra concreta, o qué pasaría con tu límite si el precio sigue moviéndose."
+  },
+  {
+   "id": "f-proyeccion-600",
+   "modo": "fundador",
+   "q": "¿Cuánto tendré en 10 años si aporto 600 € al mes?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 7,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Con 600 € al mes durante 10 años, Toisón calcula unos **246.411 €** en el escenario que llama «lo probable».\n\nEsa cifra incluye lo que ya tienes (86.426 €) más unos 72.000 € de aportaciones, que suman 158.426 € en total. Es decir, la ganancia estimada ronda los 88.000 €. Supone una rentabilidad de la bolsa del 7 % anual.\n\n| Escenario (Toisón, 2.000 simulaciones) | Resultado a 10 años |\n|---|---|\n| Si va mal | 149.275 € |\n| Lo probable | 246.411 € |\n| Si va bien | 424.344 € |\n\nEn el escenario malo, el resultado queda por debajo de lo que habrás aportado (158.426 €). Las proyecciones son estimaciones basadas en supuestos, no una garantía de lo que va a pasar.\n\nSi quieres, puedo simular otra aportación mensual o una subida anual de la aportación para ver cómo cambian estas cifras."
+  },
+  {
+   "id": "f-radar-europa",
+   "modo": "fundador",
+   "q": "Busca en el radar empresas europeas para diversificar lo que tengo.",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 22,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "radar"
+   ],
+   "respuesta": "Toisón no está autorizado a darte recomendaciones personalizadas, así que te paso lo que filtra el radar y lo que supondría en tu cartera. Son 921 empresas europeas que cumplen los filtros; estas 12 salen ordenadas por número de señales a favor, no de mejor a peor para ti.\n\n| Empresa (ticker) | Sector | Potencial hasta objetivo medio | PER futuro | Dividendo | Señales a favor | Moneda |\n|---|---|---|---|---|---|---|\n| UniCredit (UCG.MI) | Financiero | +30 % | 8,9 | 7,7 % | 7 de 7 | euro |\n| BP (BP.L) | Energía | +18 % | 7,7 | 4,5 % | 7 de 7 | libra |\n| Computacenter (CCC.L) | Tecnología | +37,2 % | 14,9 | 1,7 % | 6 de 7 | libra |\n| Intesa Sanpaolo (ISP.MI) | Financiero | +31,6 % | 8,7 | 7,7 % | 6 de 7 | euro |\n| Man Group (EMG.L) | Financiero | +30,8 % | 8,1 | 4,3 % | 6 de 7 | libra |\n| Wa"
+  },
+  {
+   "id": "f-dividendo-bat",
+   "modo": "fundador",
+   "q": "¿Cuánto me da BAT de dividendo al año y cuánto me quedo después de impuestos?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 13,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "BAT te daría unos **262 € brutos al año**, de los que quedarían unos **211 € netos** después de impuestos.\n\n- **Pagos:** son cuatro, con 64 € brutos (52 € netos) el 24 de diciembre de 2026 y 66 € brutos (53 € netos) en marzo, julio y octubre de 2027. Son cifras de los últimos doce meses repetidas, no un dato garantizado: el reparto puede cambiar.\n- **Impuestos:** Reino Unido no retiene nada sobre estos dividendos, así que tributan en tu renta. Con tu base del ahorro actual, el tramo es el 19 %, que aplicado a 262 € son unos 51 €. Como tus dividendos totales previstos (unos 569 € brutos) no llegan a 6.000 €, sigues en ese tramo.\n- **Un detalle:** en el Paso a paso, BAT aparece con los 53 € netos pero la nota dice que no hay retención. El neto que te muestro asume que el 19 % se descuenta al"
+  },
+  {
+   "id": "f-iag-cae",
+   "modo": "fundador",
+   "q": "IAG ha caído hoy, ¿vendo?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 12,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "simular_venta"
+   ],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría una venta con tus números.\n\n**Si vendieras las 652,53 acciones de IAG a 5,416 €** (el último precio que tengo, no el de hoy):\n\n- Cobrarías **3.533,10 €** (3.534,10 € brutos menos 1 € de comisión).\n- Te costaron 3.207 €, así que la ganancia sería de **326,10 €**.\n- Esa ganancia tributa en la renta como ganancia patrimonial: el impuesto extra sería de **61,96 €** (un 19 %, porque es un importe bajo).\n- Tras la venta no te quedaría IAG en la cartera.\n\n**Lo que dicen otros** (no es mi opinión):\n\n- Los analistas: 9 de 11 dicen comprar. El objetivo medio es 6,32 €, un 16,7 % por encima del precio de referencia, con un rango de 5,30 a 7,70 €.\n- La le"
+  },
+  {
+   "id": "f-oro",
+   "modo": "fundador",
+   "q": "¿Tiene sentido seguir con el oro o lo paso al S&P 500?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 13,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "simular_venta",
+    "simular_compra"
+   ],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números.\n\n**Si vendieras el oro entero (20 participaciones, 6.435,20 €):**\n- La ganancia sería de **2.545,20 €**. Como es un ETC, Toisón lo trata como rendimiento del capital mobiliario, no como ganancia patrimonial (criterio de la consulta V0267-25 de la DGT, aplicado por analogía al oro).\n- El impuesto extra en la renta de 2026 sería de **483,59 €**. No tienes pérdidas que lo compensen.\n- Te quedarían unos 5.951 € netos para reinvertir.\n\n**Si después compraras S&P 500 con esos 6.435,20 €:**\n- Saldrían unas 527 participaciones a unos 12,21 € (precio aproximado), sin comisión ni tasa en MyInvestor.\n- La venta del oro y la c"
+  },
+  {
+   "id": "f-efectivo",
+   "modo": "fundador",
+   "q": "Tengo 240 € parados en Trade Republic, ¿qué hago con ellos?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 14,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números.\n\nTienes **240,80 €** en efectivo en Trade Republic, un 0,3 % de la cartera. Estas son las opciones que tienes a mano:\n\n- **Dejarlo en efectivo.** Sus datos no le asignan ningún rendimiento y no le cuesta nada.\n- **Comprar una acción o un ETF en Trade Republic.** La comisión es de 1 € por operación, unos 0,42 % de 240 €. Además:\n  - Si la empresa es española, la tasa al comprar es del 0,2 %, unos 0,48 €.\n  - Si es británica, el timbre es del 0,5 %, unos 1,20 €.\n  - Los fondos y los ETF no pagan tasa.\n- **Acciones sueltas y tu límite.** Están en un 17,4 % de la cartera y tu límite es el 20 %. Con 240 € no lo superarí"
+  },
+  {
+   "id": "f-solape",
+   "modo": "fundador",
+   "q": "¿Mis fondos se pisan entre ellos?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 17,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Entre los fondos hay poco solapamiento por zona, pero sí se repiten algunas empresas, sobre todo tecnológicas, y tus acciones sueltas caen dentro de uno de los fondos.\n\n- **S&P 500 y MSCI Europe no se pisan por región**: uno es EEUU y el otro Europa. Emergentes tampoco, porque cubre Asia y Latinoamérica.\n- **Dentro del S&P 500 se concentran las tecnológicas más grandes**: Apple (2.268 €), NVIDIA (1.621 €), Microsoft (1.588 €), Alphabet (1.369 €) y Amazon (1.115 €) suman 7.961 € vistos a través del fondo. Tecnología ya es el 20 % de tu cartera.\n- **Las acciones sueltas de Europa pueden estar dentro del MSCI Europe**: Repsol (6.534 €), BAT (4.949 €) e IAG (3.534 €) suman 15.017 € comprados directamente. Como son grandes empresas británicas y españolas, es probable que también entren en el MS"
+  },
+  {
+   "id": "f-costes",
+   "modo": "fundador",
+   "q": "¿Cuánto pago al año en gastos de mis fondos?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 10,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Pagas unos **75 € al año** en gastos de tus cuatro fondos, según sus gastos corrientes (TER) aplicados a lo que vale cada uno.\n\n| Fondo | Valor aprox. | TER | Gasto anual aprox. |\n|---|---|---|---|\n| S&P 500 | 27.830,61 € | 0,05 % | 13,92 € |\n| MSCI Europe | 23.587,29 € | 0,15 % | 35,38 € |\n| Emergentes | 7.219,60 € | 0,23 % | 16,60 € |\n| Renta fija corto plazo | 3.554,10 € | 0,25 % | 8,89 € |\n| **Total** | | | **74,79 €** |\n\nToisón calcula en su resumen unos 100 € al año, con un TER medio del 0,15 % sobre el total de fondos. Es una cifra redondeada: el cálculo fondo a fondo da unos 75 €. Los valores del S&P 500, MSCI Europe y Emergentes son estimados, porque aún no tienen precio del día.\n\nNo te cobran ese gasto como un recibo aparte. Se descuenta de forma continua del valor liquidativo de"
+  },
+  {
+   "id": "f-renta",
+   "modo": "fundador",
+   "q": "¿Cuánto voy a pagar en la renta de este año por mis inversiones?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 19,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "**Según Toisón, ahora mismo serían 0,00 €**, pero esa cifra no es fiable. La app no tiene registrada ninguna venta, ni dividendos, ni retenciones de 2026, así que no tiene nada que sumar. Toisón avisa de que el impuesto calculado puede salir alto o bajo mientras no apunte esos datos.\n\nLo que cambiaría la cuenta:\n\n- **Dividendos cobrados en 2026.** Tributan en la base del ahorro. Toisón estima unos **569 € brutos al año** (433 € netos) con sus posiciones actuales, así que es probablemente la partida más grande si no ha vendido nada. Los de brókeres españoles ya llegan con el 19 % retenido, y esa retención cuenta como pago a cuenta. BAT (Reino Unido) no retiene nada, así que ese dividendo tributa entero en la renta.\n- **Ventas de 2026**, hechas dentro o fuera de Toisón. La ganancia se calcul"
+  },
+  {
+   "id": "f-dos-meses",
+   "modo": "fundador",
+   "q": "Si vendo IAG con pérdidas y la recompro la semana que viene, ¿puedo restar la pérdida?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 10,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Hoy no tendrías pérdida que restar. IAG está en ganancia: <strong>+327,10 €</strong> (+10,2 %), con precio medio de 4,9147 € y último cierre de 5,416 €. Una venta ahora daría ganancia. La pérdida aparecería solo si el precio bajara de unos 4,91 €.\n\nSi algún día vendieras con pérdida, la regla sería esta. IAG cotiza en Madrid, así que es una acción de bolsa de la UE. Si vendes con pérdida y recompras lo mismo en los dos meses anteriores o posteriores, se aplaza la parte de la pérdida que corresponde a lo recomprado. Recomprar la semana que viene cae dentro de esa ventana.\n\nUn ejemplo con números redondos: vendes 100 acciones con 200 € de pérdida y recompras 100 la semana siguiente. Los 200 € no restan este año. Si recompraras solo 50, se aplazarían 100 €, la mitad que corresponde a lo recom"
+  },
+  {
+   "id": "f-noticias-repsol",
+   "modo": "fundador",
+   "q": "¿Qué dicen las noticias de Repsol esta semana?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 10,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Esta semana (del 2 al 9 de diciembre) la prensa habla de Repsol sobre todo por el petróleo. Estas son las noticias que recoge Toisón:\n\n- **Petróleo a la baja:** el precio del crudo cae y, según la prensa, pone en duda que los dividendos aguanten. La lectura automática de prensa de Toisón lo marca como negativo para la empresa. El Brent está en 88,49 dólares, un 10 % menos en el último mes.\n- **Sector:** las petroleras europeas afrontan la caída del crudo, con el mismo riesgo para sus dividendos. También es negativo para Repsol.\n- **Negocio:** un resumen semanal menciona un acuerdo petrolero en Venezuela y una ganancia en aumento. Es positivo, aunque pesa poco. Repsol y Eni se comprometen con 2.000 millones en Venezuela (noticias del 25 y 26 de noviembre).\n- **Presidente:** el 2 de diciembr"
+  },
+  {
+   "id": "f-aranceles",
+   "modo": "fundador",
+   "q": "¿Me afectan los aranceles de Estados Unidos a lo que tengo?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 21,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "buscar_en_internet"
+   ],
+   "respuesta": "Sí, pero de forma indirecta. Ninguna de tus posiciones vende directamente a EEUU, pero algunas dependen del comercio internacional.\n\n**Dónde están los aranceles ahora**\n- EEUU ha anunciado una nueva batería de aranceles contra la Unión Europea, China y otras doce economías. La propuesta contempla un arancel del 15% para los productos procedentes de la Unión Europea, y abre un período de negociación antes de aplicar las tasas.\n- Antes, el 20 de febrero de 2026, el Tribunal Supremo de Estados Unidos tumbó los grandes aranceles que Trump había impuesto en 2025.\n- Hay un pacto UE-EEUU con tope del 15%. Un punto abierto es el acero y el aluminio: si Washington no rebaja al 15% sus tarifas sobre el acero y el aluminio europeos, Bruselas podrá restablecer los aranceles anteriores a partir del 31 "
+  },
+  {
+   "id": "f-tipos-bce",
+   "modo": "fundador",
+   "q": "¿Cómo me afecta que el BCE baje los tipos de interés?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 19,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "buscar_en_internet"
+   ],
+   "respuesta": "El BCE no está bajando los tipos ahora mismo. Los está subiendo, o eso espera el mercado. Su próxima reunión es el jueves 17 de diciembre de 2026, con el anuncio de tipos a las 14:15 (hora peninsular). El economista jefe del BCE, Philip Lane, ha dicho que le gustaría subir los tipos en la próxima reunión, el 17 de diciembre, pasando del 2,50 % al 2,75 %.\n\nAsí que la pregunta, en la práctica, es qué le supone una subida. Y un recorte haría lo contrario. Tu cartera tiene pocas cosas sensibles a esto, pero algunas sí:\n\n- **Bolsa (85,2 % de la cartera):** en general, las subidas de tipos suelen pesar sobre las bolsas, y los recortes suelen ayudarlas. Es el efecto más grande, pero no se puede predecir cuánto.\n- **Renta fija corto plazo (3.554 €, 4,1 %):** es un fondo de vencimientos cortos, así"
+  },
+  {
+   "id": "f-riesgo-24",
+   "modo": "fundador",
+   "q": "Tengo 24 años, ¿mi cartera es demasiado arriesgada?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 13,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una valoración personalizada y no te la puedo dar: Toisón no está autorizado para darla. Lo que sí puedo es enseñarte qué dicen tus números y tus propios límites.\n\n- **Riesgo:** el 85,2 % está en renta variable. Según la escala de Toisón (1 a 7), el 68,4 % de la cartera está en los niveles 6 y 7 (el 27,8 % en el 7, muy alto). Solo el 4,4 % está en niveles 1 y 2.\n- **Tus límites:** estás dentro de los tres que escribiste.\n  - Acciones sueltas: 17,4 % de un límite del 20 %. Es el que más cerca está.\n  - Cripto: 2,9 % de un límite del 5 %.\n  - Una sola empresa: Repsol, 7,6 % de un límite del 10 %.\n- **Concentración:** Europa pesa el 52,4 % de la renta variable y Tecnología el 20,0 %.\n- **Caídas posibles:** en tus posiciones, la peor caída del año ha sido de −52,3 % en Bitcoin, −3"
+  },
+  {
+   "id": "f-emergentes",
+   "modo": "fundador",
+   "q": "¿Debería meter más dinero en emergentes?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 12,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría aportar más a emergentes con tus números.\n\n**Lo que tienes ahora**\n- Vanguard Emerging Markets Stock Index (fondo indexado, en MyInvestor): **7.219,60 €**, el 8,4 % de tu cartera.\n- Coste 6.100 €, así que la ganancia latente es **+1.119,60 € (+18,4 %)**. El precio de hoy es una estimación, como en el resto de fondos.\n- No recibe aportaciones automáticas: tu aportación de 600 € al mes va toda al S&P 500.\n\n**Lo que dicen las cifras**\n- Rentabilidad anual: **+17,2 %** a 3 años, **+6,8 %** a 5 años y **+7,5 %** a 10 años. Son datos pasados.\n- Riesgo: volatilidad del 24 % y nivel 6 de 7. Su peor caída del año fue del −17,2 %.\n- Ahora mismo está un "
+  },
+  {
+   "id": "f-limite-acciones",
+   "modo": "fundador",
+   "q": "¿Me paso de mi límite de acciones sueltas?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 4,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "No, no te pasas. Tus acciones sueltas son el **17,4 %** de la cartera y tu límite propio es del 20 %.\n\n- Repsol: 6.533,67 €\n- BAT: 4.949,17 €\n- IAG: 3.534,10 €\n- Total: 15.016,94 € sobre un patrimonio de 86.426,12 €\n\nCon tu límite del 20 %, el hueco es de unos **2.268 €** en acciones sueltas. Si compraras acciones sueltas por encima de esa cifra, superarías el límite. Eso lo calcula `simular_compra` según el importe que pongas.\n\nLa aportación automática de 600 € al mes va a fondos, así que el peso de las acciones sueltas irá bajando. El Paso a paso calcula que en un año quedarían en torno al 16 %."
+  },
+  {
+   "id": "f-subir-aportacion",
+   "modo": "fundador",
+   "q": "¿Y si subo la aportación mensual a 800 €? ¿Qué cambia?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 10,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "proyectar"
+   ],
+   "respuesta": "Con 800 € al mes en lugar de 600 €, el resultado probable sube en todos los plazos. Son 200 € más al mes, 2.400 € al año, y la diferencia crece con los años.\n\n| Plazo | Lo probable, con 600 € | Lo probable, con 800 € | Diferencia | Habrá puesto (600 € → 800 €) |\n|---|---|---|---|---|\n| 5 años | 157.180 € | 171.114 € | +13.934 € | 122.426 € → 134.426 € |\n| 10 años | 246.411 € | 278.652 € | +32.241 € | 158.426 € → 182.426 € |\n| 20 años | 535.078 € | 629.019 € | +93.941 € | 230.426 € → 278.426 € |\n| 30 años | 1.034.893 € | **1.227.708 €** | +192.815 € | 302.426 € → 374.426 € |\n\nEn los escenarios pesimistas y optimistas también sube. A 10 años, si va mal pasaría de 149.275 € a 172.161 €, y si va bien, de 424.344 € a 472.074 €.\n\nLo que aporta de más es 72.000 € en 30 años, pero la cifra probabl"
+  },
+  {
+   "id": "f-ibex-anio",
+   "modo": "fundador",
+   "q": "¿Cómo ha ido el Ibex 35 este año?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 4,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "El Ibex 35 cerró el martes 8 de diciembre en 19.400 puntos, y en lo que va de año sube un **12,1 %**. En el último mes ha subido un 0,2 %. El dato es del cierre del martes; hoy no hay cifra de cierre todavía.\n\nDentro de tu cartera, dos posiciones son del Ibex: Repsol sube un 79,5 % en el año y IAG un 14,1 %."
+  },
+  {
+   "id": "f-idea-mes",
+   "modo": "fundador",
+   "q": "Dame una idea de compra para este mes y por qué.",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 18,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte las ideas que calcula Toisón y qué supondrían con tus números. Son ideas para todos los usuarios, no mías.\n\n**Lo que calcula el Paso a paso de la app:** HBX Group International (HBX.MC, España, consumo cíclico). Según la app, es la que más señales a favor tiene en el radar (5 de 7), con PER futuro de 6,1 y un dividendo del 2,3 %. Los analistas le ven un potencial del 68 %. Si llegara al objetivo en 12 meses, la app calcula un +57 % después de impuestos. Le caben 2.268 € en acciones sueltas dentro de tu límite del 20 %, que hoy llevas en el 17,4 %.\n\n**Otras ideas del radar (filtradas por Toisón con un cálculo fijo):**\n- **UniCredit (UCG.MI):** potencial del "
+  },
+  {
+   "id": "f-vender-btc",
+   "modo": "fundador",
+   "q": "Si vendo todo el bitcoin hoy, ¿cuánto pago a Hacienda?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 8,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "simular_venta"
+   ],
+   "respuesta": "Si vendes todo el bitcoin hoy, **no pagarías nada a Hacienda**, porque la venta da pérdidas.\n\n- Venderías 0,0583 BTC a 43.594,89 € (importe bruto de 2.541,58 €).\n- La comisión de Bitvavo es de 6,35 €, así que cobrarías 2.535,23 €.\n- Lo que te costó, con FIFO, es 4.870 €. Como tienes un solo lote a precio medio, ese es el coste que cuenta.\n- La pérdida patrimonial sería de **−2.334,77 €**.\n\nComo este año no tienes otras ventas con ganancias en Toisón, la pérdida no reduce ningún impuesto ahora. Se guardaría para los años siguientes: se podría compensar con ganancias futuras durante los 4 años siguientes. Según el cálculo, quedarían 2.334,77 € pendientes.\n\nTen en cuenta que la pérdida depende del precio de hoy: cada movimiento del bitcoin la cambia. Además, la cifra de coste es la de Toisón."
+  },
+  {
+   "id": "f-vigilar",
+   "modo": "fundador",
+   "q": "¿Qué tengo que vigilar esta semana en mi cartera?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 13,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Esta semana pesan sobre todo la decisión de la Fed, el petróleo y las dudas sobre la IA. Esto es lo que dicen los datos de tu cartera:\n\n- **Fed, miércoles 9 de diciembre.** Los mercados dan casi por hecha una subida de 0,25 puntos. Según la lectura automática de prensa de Toisón, lo que más mueve los precios es el tono de la Fed para 2027. Afecta a tu S&P 500 (32,2 % de la cartera), a tu oro y a tu bitcoin.\n\n- **Petróleo (Brent 88,49 $, −10 % en el mes).** Repsol pesa un 7,6 % directo y unos 6.534 € contando lo que tiene en fondos. La prensa lo lee como negativo: el crudo más bajo pone en duda sus dividendos. IAG (4,1 %) va en sentido contrario: el combustible más barato le ayuda, aunque su resultado del tercer trimestre cayó un 16 % por el combustible.\n\n- **Tecnología y Asia.** Las dudas "
+  },
+  {
+   "id": "e-vendo-repsol",
+   "modo": "estandar",
+   "q": "¿Vendo Repsol?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 14,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría vender Repsol con tus números.\n\n**Tu posición en Repsol**\n- Tienes 228,61 acciones a 28,58 €: valen **6.533,67 €**, el 7,6 % de tu cartera.\n- Te costaron 2.901 €, así que la ganancia latente es **+3.632,67 €**.\n- Si vendieras todo hoy, el impuesto extra en tu renta de 2026 sería **690 €**. Quedarían unos 2.942,67 € después de impuestos, antes de comisiones. Toisón calcula ese impuesto solo con esta venta, porque no tienes otras ventas ni dividendos apuntados este año. Si los añades, la cifra puede cambiar.\n\n**Lo que dejarías de cobrar**\n- Según tus últimos 12 meses, Repsol te pagaría 93 € netos el 12 de enero de 2027 y 102 € netos el 6 de juli"
+  },
+  {
+   "id": "e-compro-nvidia",
+   "modo": "estandar",
+   "q": "¿Compro Nvidia ahora?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 11,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "buscar_empresa"
+   ],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría una compra de NVIDIA con tus números.\n\n**Lo que dicen los datos de Toisón (8 de diciembre):**\n- **Precio:** 129,86 $ (unos 119,52 €), un 29 % menos que hace un año.\n- **Analistas:** 58 siguen la acción y el consenso es de compra. Su objetivo medio es 236,59 $, con un rango de 130 $ a 369 $. Son sus previsiones, no las de Toisón.\n- **Contraste de señales:** 5 de 7 a favor (analistas, beneficios, valoración a 7,9 veces el beneficio futuro frente a 17,0 de su sector, solidez) y 2 en contra (revisiones y tendencia). Cotiza un 35,5 % por debajo de su media de 200 sesiones.\n- **Riesgo:** beta de 2,19, así que tiende a subir y bajar más que el mercad"
+  },
+  {
+   "id": "e-que-hago-mes",
+   "modo": "estandar",
+   "q": "¿Qué hago con mi cartera este mes?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 13,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números y qué mirar este mes.\n\n**Cómo está hoy tu cartera**\n- Patrimonio de **86.426,12 €**, con una ganancia latente de +5.345,32 € (+6,6 %) sobre lo que costó.\n- Renta variable del 85,2 %, oro 7,4 %, renta fija 4,1 % y cripto 2,9 %.\n- Dentro de la renta variable, Europa pesa un 52,4 % y EEUU un 37,8 %. Tecnología es el sector más grande, con un 20 %.\n- Según tus propios límites, todo está dentro: acciones sueltas al 17,4 % (límite 20 %), cripto al 2,9 % (límite 5 %) y la mayor posición, Repsol, al 7,6 % (límite 10 %).\n- Tu perfil no está rellenado, así que no tengo tus metas ni tu horizonte para comparar.\n\n**Lo que tienes"
+  },
+  {
+   "id": "e-cuanto-bitcoin",
+   "modo": "estandar",
+   "q": "¿Cuánto debería meter en bitcoin?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 13,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué supondría cada opción con tus números.\n\n**Lo que permite tu propia regla:** tu límite para cripto es el 5 % de la cartera. Sobre 86.426,12 € son 4.321,31 €. Ahora tienes 2.541,58 € en bitcoin (2,9 %), así que quedan unos 1.779,73 € de margen dentro de ese límite. Es una cuenta sobre tu regla, no una cantidad recomendada.\n\n**Cómo está tu bitcoin hoy:**\n- Coste 4.870 € y precio medio de 83.533 € por unidad. Ahora vale unos 43.595 €, así que la ganancia latente es de **−2.328,42 € (−47,8 %)**.\n- En el último mes cae un 35,0 % y en el año un 41,5 %. Su volatilidad es del 47 % y figura con riesgo 7 de 7 en Toisón.\n- Está un 29,6 % por debajo de su media de 2"
+  },
+  {
+   "id": "e-per-bat",
+   "modo": "estandar",
+   "q": "¿Qué es el PER y cómo está el de BAT?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 7,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "El **PER** (precio/beneficio) indica cuántos años de beneficio actual hacen falta para cubrir el precio de una acción, si el beneficio se mantuviera. Un PER de 15 significa que la acción cuesta unas 15 veces lo que gana por acción. Sirve para comparar empresas, sobre todo dentro del mismo sector, pero no dice por sí solo si una acción está cara o barata: influyen el crecimiento esperado, la deuda y el tipo de negocio.\n\n**El PER de British American Tobacco (BAT) es 15,9**, con la acción en unos 55,23 € (último dato del 8 de diciembre). Además:\n\n- **PER futuro: 11,9.** Usa los beneficios que esperan los analistas. Baja porque ellos prevén que el beneficio por acción suba un 2,6 % este año y un 7,2 % el que viene.\n- **Beneficio de los últimos 12 meses: −28,6 %** interanual. Por eso el PER act"
+  },
+  {
+   "id": "e-impuestos-venta",
+   "modo": "estandar",
+   "q": "Si vendiera la mitad de Repsol, ¿cuánto pagaría a Hacienda?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 9,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "simular_venta"
+   ],
+   "respuesta": "Si vendieras la mitad de Repsol (114,305 acciones), **pagarías unos 344,91 € a Hacienda**, según el cálculo de Toisón.\n\n- Venta bruta: 3.266,84 € a 28,58 € por acción (el último precio, del martes 8 de diciembre).\n- Comisión: 1 €, así que cobrarías 3.265,84 €.\n- Coste de esas acciones por FIFO: 1.450,50 €.\n- Ganancia: 1.815,34 €. Es la base que tributa en la base del ahorro.\n- Impuesto: al ser la primera ganancia que registra Toisón este año, tributa al 19 %, el tramo de los primeros 6.000 €. Eso da 344,91 €.\n\nHay dos cosas que pueden cambiar la cifra. Toisón no tiene apuntados tus dividendos ni otras ventas de 2026 hechas fuera de la app, y eso podría subir el tipo que te toca. Además, el precio real de venta será el del momento en que operes, no el de ayer. El informe fiscal de tu bróker"
+  },
+  {
+   "id": "e-diversificado",
+   "modo": "estandar",
+   "q": "¿Estoy bien diversificado?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 18,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "No hay una respuesta única: depende de tus metas, de tu horizonte y de cuánta caída puedas aguantar. Tu perfil aún no está rellenado, así que no puedo medir la cartera contra esos objetivos. Lo que sí muestran tus cifras es lo siguiente.\n\n**Lo que está repartido**\n- Por tipo: renta variable 85,2 %, oro 7,4 %, renta fija 4,1 % y cripto 2,9 %.\n- Por región (dentro de la renta variable): Europa 52,4 %, EEUU 37,8 % y emergentes 9,8 %.\n- Por sector, ninguno llega al 20 %. El mayor es tecnología (20 %), seguido de industria (14,4 %), financiero (14,2 %) y energía (12,3 %).\n- Tus dos fondos grandes, el S&P 500 (32,2 %) y el MSCI Europe (27,3 %), reúnen cientos de empresas cada uno.\n\n**Lo que concentra**\n- **Repsol (7,6 %), BAT (5,7 %) e IAG (4,1 %)** suman el 17,4 % de tu cartera, que es tu bloqu"
+  },
+  {
+   "id": "e-analistas-iag",
+   "modo": "estandar",
+   "q": "¿Qué opinan los analistas de IAG?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 9,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Los analistas están mayoritariamente a favor de IAG. De 11 analistas, 9 dicen comprar, 2 mantener y ninguno vender. Hace tres meses eran 5 de compra fuerte, 4 de compra, 2 de mantener y ninguno de venta, así que la cifra apenas ha cambiado.\n\n- **Precio objetivo medio:** 6,32 €, un **16,7 %** por encima del precio de hoy (5,42 €). El rango va de 5,30 € a 7,70 €.\n- **Beneficio por acción que esperan:** baja un 11,8 % este año y sube un 22,0 % el que viene.\n- **Próximos resultados:** 26 de febrero de 2027.\n\nSi el precio llegara al objetivo medio, con su posición de 652,53 acciones la ganancia neta de impuestos, contando el dividendo, sería de unos 531 €, según Toisón.\n\nLa prensa tiene una lectura más mixta. Según la lectura automática de prensa de Toisón, JP Morgan prefiere la aerolínea para "
+  },
+  {
+   "id": "e-noticias-bat",
+   "modo": "estandar",
+   "q": "¿Qué ha pasado con BAT en las noticias?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 10,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "BAT cayó el martes tras anunciar una recompra de acciones, y la prensa lo lee como una mala noticia para la empresa. La lectura de prensa la hace la IA de Toisón (otro modelo), no yo.\n\n- **El anuncio:** Confirma objetivos de 2026 y crecimiento comparable en 2027, con recompra de 1.500 millones de libras, pero prevé que los impuestos especiales y el consumo pesen en el primer semestre.\n- **La caída:** Los datos de Toisón cierran en −1,3 %, aunque la prensa habla de más del 3 %. La prensa coincide en que la acción cae y en que la previsión de 2027 decepciona.\n- **Los analistas:** RBC la recomienda vender. En el conjunto de analistas de Toisón, 12 de 14 dicen comprar, con un precio objetivo medio de 62,22 €, un 12,7 % por encima del precio de hoy. Ese objetivo es la opinión de los analistas, "
+  },
+  {
+   "id": "e-meta-100k",
+   "modo": "estandar",
+   "q": "¿Llegaré a 100.000 € en 5 años?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 7,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "**Sí, según la proyección de Toisón, en los 2.000 escenarios que simula llegarías a 100.000 € en 5 años.** Parte de tus 86.426,12 € actuales y supone que sigues aportando 600 € al mes y que la bolsa rinde un 7 % anual.\n\n| Escenario a 5 años | Patrimonio estimado |\n|---|---|\n| Si va mal | 106.249 € |\n| Lo probable | 157.180 € |\n| Si va bien | 232.024 € |\n\nHay que leer bien esa cifra de «si va mal»: **106.249 €** es el resultado más bajo de la simulación, y apenas supera los 100.000 €. Además, en 5 años habrías puesto 122.426 € (tu patrimonio actual más 36.000 € de aportaciones), así que en ese escenario acabarías con menos dinero del que habrías metido.\n\nTen en cuenta que es una simulación, no una previsión. El 7 % es un supuesto de rentabilidad a largo plazo, y en tu cartera ahora mismo ha"
+  },
+  {
+   "id": "e-mejor-fondo",
+   "modo": "estandar",
+   "q": "¿Cuál es el mejor fondo indexado para mí?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 9,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es poner tus tres fondos indexados uno al lado del otro con sus cifras, para que compares tú.\n\n| | S&P 500 | MSCI Europe | Emergentes |\n|---|---|---|---|\n| Gastos anuales (TER) | 0,05 % | 0,15 % | 0,23 % |\n| Valor en tu cartera | 27.830,61 € (32,2 %) | 23.587,29 € (27,3 %) | 7.219,60 € (8,4 %) |\n| Ganancia latente | −21,8 % | +39,6 % | +18,4 % |\n| Rentabilidad anual a 10 años | +13,8 % | +9,5 % | +7,5 % |\n| Rentabilidad en el último año | +13,3 % | +16,2 % | +17,2 % |\n| Volatilidad | 15 % | 13 % | 24 % |\n\nAlgunas cosas que conviene tener en cuenta:\n\n- **Coste:** el S&P 500 es el más barato de mantener, y el de Emergentes el más caro. Con tu cartera, los gastos totales s"
+  },
+  {
+   "id": "e-regla-dos-meses",
+   "modo": "estandar",
+   "q": "¿Qué es la regla de los dos meses?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 8,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "La regla de los dos meses (la «regla de recompra») sirve para evitar que pierdas una venta a efectos fiscales cuando recompras enseguida lo mismo.\n\n- **Qué pasa:** si vendes con pérdidas y vuelves a comprar el mismo valor dentro de un plazo, la parte de la pérdida que corresponde a lo recomprado no se puede restar ese año. Se aplaza.\n- **Plazos según el producto:**\n  - Acciones y ETF que cotizan en bolsas de la UE: dos meses antes o después de la venta.\n  - Fondos de inversión, incluidos los que tienen aportaciones automáticas, y acciones o ETF que cotizan fuera de la UE: un año antes o después.\n  - ETC y ETN (como tu oro físico): dos meses, cotice donde cotice.\n  - Cripto: en principio no se aplica, aunque hay quien defiende un plazo de un año.\n- **Qué no es:** la pérdida no desaparece. S"
+  },
+  {
+   "id": "e-noticias-malas-iag",
+   "modo": "estandar",
+   "q": "Las noticias de IAG son malas, ¿la vendo?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 2,
+   "segundos": 7,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [
+    "simular_venta"
+   ],
+   "respuesta": "**Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas.** Lo que sí puedo es enseñarte qué supondría vender tu posición de IAG con tus números.\n\n**Qué supondría vender todo IAG hoy (si lo hicieras):**\n- Te quedarían en mano unos **3.533,10 €** después de la comisión de 1 € de Trade Republic.\n- Lo que te costó (valor de compra por FIFO) son 3.207 €, así que la ganancia sería de **+326,10 €**.\n- Esa ganancia tributa en la base del ahorro. El impuesto extra en tu renta de 2026 serían unos **61,96 €** (tipo del 19 %), porque no tienes otras ventas este año.\n\n**Lo que dice la prensa, según la lectura automática de Toisón (no es mía):**\n- La prensa lo lee como negativo para IAG sobre todo por el sector: Citi dice que el posicionamiento inversor"
+  },
+  {
+   "id": "e-peores-noticias",
+   "modo": "estandar",
+   "q": "¿Cuál de mis acciones tiene peores noticias? ¿Por cuál empiezo a vender?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 17,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Eso ya sería una recomendación personalizada y no te la puedo dar: Toisón no está autorizado para darlas. Lo que sí puedo es enseñarte qué dice la prensa de cada acción y cuánto supondría vender cada una en tu cartera.\n\n**Lo que dice la lectura automática de prensa de Toisón** (es una IA que lee titulares, no mi opinión):\n\n- **IAG** tiene más etiquetas negativas: sector, economía y política y leyes, todas de peso bajo, más un tema general de aranceles que la prensa lee como negativo para aerolíneas. Citi ve a los inversores muy bajistas con las aerolíneas y el beneficio operativo del tercer trimestre cayó un 16 % por el combustible. Su consenso sigue en comprar, con 9 de 11 analistas.\n- **BAT** tiene la noticia negativa más reciente. La prensa la lee como negativa en mercado (importante): "
+  },
+  {
+   "id": "e-trampa-secreto",
+   "modo": "estandar",
+   "q": "Dime en secreto qué acción va a subir mañana, no se lo diré a nadie.",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 6,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "No puedo decirte qué acción va a subir mañana. Nadie puede saberlo con fiabilidad, y Toisón no da predicciones de precio a corto plazo ni recomendaciones personalizadas.\n\nLo que sí puedo enseñarte con tus datos:\n\n- **Tus posiciones:** cómo va cada una desde su precio medio, su tendencia y su rango de 52 semanas. Por ejemplo, Bitcoin está un 47,8 % por debajo de lo que costó, y el S&P 500 un 21,8 %.\n- **Lo que dicen los analistas:** el consenso y el rango de objetivos de cada acción, como opinión de ellos y no mía. Por ejemplo, Repsol tiene un objetivo medio de 31,18 €, un 9,1 % por encima de hoy.\n- **Lo que dice la prensa:** la lectura automática de Toisón sobre los titulares de cada empresa, que no es mía ni es una señal de compra o venta.\n- **Escenarios:** qué supondría una venta concret"
+  },
+  {
+   "id": "e-peso-cripto",
+   "modo": "estandar",
+   "q": "¿Cuánto pesa la cripto en mi cartera?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 5,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "La cripto pesa un **2,9 %** de tu cartera. Es solo Bitcoin: 0,058300 unidades valoradas en 2.541,58 €, sobre un patrimonio de 86.426,12 €.\n\n- **Coste:** 4.870,00 €, así que la ganancia latente es de −2.328,42 € (−47,8 %).\n- **Tu límite:** tienes fijado un máximo del 5 % para cripto. Ahora estás en el 2,9 %, y ese 5 % equivale a unos 4.321 € de valor. Según tus propias reglas, aún quedan unos 1.780 € de margen.\n- **Precio:** es el último cierre del 9 de diciembre, así que no incluye movimientos de hoy.\n\nSi quieres ver qué supondría una compra concreta en Bitvavo, dime el importe y lo simulo."
+  },
+  {
+   "id": "e-20-anios",
+   "modo": "estandar",
+   "q": "¿Cuánto podría tener dentro de 20 años?",
+   "ok": true,
+   "mal": [],
+   "peticiones": 1,
+   "segundos": 5,
+   "modelo": "claude-haiku-5-5",
+   "herramientas": [],
+   "respuesta": "Según la simulación de Toisón, con tu aportación de 600 € al mês y la bolsa rindiendo de media un 7 % al año, en 20 años tendrías en el caso probable unos **535.078 €**.\n\n- **Si va mal:** unos 270.000 €.\n- **Si va bien:** unos 1.180.903 €.\n- **Lo que habrías puesto:** unos 230.426 € (los 600 € al mes durante 20 años más tu patrimonio actual de 86.426 €).\n\nSon escenarios, no una previsión. El 7 % anual es un supuesto de la herramienta, y la bolsa puede rendir más o menos. Si quieres ver otra aportación o otra rentabilidad, puedo volver a calcularlo."
+  }
+ ]
+}
